@@ -1,0 +1,57 @@
+---
+title: Aegis
+description: Covert women's safety Android system disguised as a functional calculator with 3s Whisper voice detection and offline Kotlin SmsManager dispatch.
+---
+
+import { LinkButton } from '@astrojs/starlight/components';
+import ShotGallery from '../../../components/ShotGallery.astro';
+import ProjectSummary from '../../../components/ProjectSummary.astro';
+import { PROJECTS } from '../../../data/portfolio';
+
+export const project = PROJECTS.find((p) => p.slug === 'aegis') ?? PROJECTS[0];
+
+<ProjectSummary project={project}>
+  An Android safety app built with React Native and Kotlin. A calculator interface conceals voice activation and emergency SMS features that can send a location without mobile data.
+  <Fragment slot="links">
+    <LinkButton href="https://github.com/ezManish/Aegis" target="_blank" rel="noopener noreferrer" variant="primary" icon="github">GitHub</LinkButton>
+    <LinkButton href="https://github.com/ezManish/Aegis/releases/latest" target="_blank" rel="noopener noreferrer" variant="secondary">Download APK</LinkButton>
+    <LinkButton href="https://github.com/ezManish/Aegis/blob/main/Brain.md" target="_blank" rel="noopener noreferrer" variant="secondary" icon="open-book">Architecture</LinkButton>
+  </Fragment>
+</ProjectSummary>
+
+## Covert Safety State Machine
+
+Aegis boots as a functional arithmetic calculator with zero visible panic-button branding and reveals protected controls only on a secret PIN + `=` sequence. Voice chunks (`3s` intervals transcribed via Groq `Whisper-large-v3` across English, Hindi, and Hinglish), accelerometer motion monitoring, or covert PIN inputs pass through a cancellable `PRE_SOS` countdown before dispatching offline SIM SMS alerts via Kotlin `SmsManager`.
+
+```text
+Trigger: AI Voice (3s Whisper) │ Motion (Accelerometer) │ Secret PIN (=)
+       │
+       ▼
+Pre-SOS Countdown (False-Positive Cancellation Window)
+       │ (timeout / manual override)
+       ▼
+SOS_ACTIVE ──┬──▶ Kotlin expo-silent-sms (Android SmsManager · Works Offline)
+             ├──▶ 30s Audio + Video Recording ──▶ Cloudinary Evidence SMS
+             └──▶ Live GPS Coordinates + Backend Audit Sync + Twilio Fallback
+```
+
+## Runtime State Transitions
+
+```text
+IDLE ─▶ LISTENING ─▶ TRIGGER_DETECTED ─▶ PRE_SOS (cancel window)
+     ─▶ SOS_ACTIVE ─▶ RECORDING (30s) ─▶ UPLOADING (Cloudinary)
+     ─▶ EVIDENCE_READY ─▶ DISPATCHED (Silent SMS + GPS) ─▶ COOLDOWN ─▶ IDLE
+```
+
+## Architectural Comparison
+
+| Dimension | Typical Safety App | Aegis Architecture |
+|---|---|---|
+| **App Disguise** | Labeled "SOS" or "Emergency" | Functional arithmetic calculator (`com.ezmanish.calculator`) |
+| **Activation** | Requires unlocking & tapping UI | AI voice (`Whisper-large-v3`), motion sensor, or secret PIN |
+| **SMS Delivery** | Routes strictly via internet backend | Direct Android SIM subsystem (`Kotlin SmsManager`) |
+| **Offline Resilience** | Fails without mobile data | Dispatches cellular SOS SMS offline with GPS link |
+
+## Interface Captures
+
+<ShotGallery title={project.shortTitle} shots={project.screenshots} />

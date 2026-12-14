@@ -1,0 +1,36 @@
+---
+import Search from '@astrojs/starlight/components/Search.astro';
+import { Icon } from '@astrojs/starlight/components';
+import SocialIcons from './SocialIcons.astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+import { PROFILE } from '../data/portfolio';
+import { docHref } from '../utils/links';
+
+const { hasSidebar } = Astro.locals.starlightRoute;
+---
+
+<div class="mk-header">
+  <a class="site-title sl-flex" href={docHref('')}>
+    <img src={docHref('favicon.svg')} alt="" width="32" height="32" />
+    <span translate="no">{Astro.locals.starlightRoute.siteTitle}</span>
+  </a>
+  <Search class="print:hidden" />
+  <div class="mk-tools print:hidden">
+    <div class="mk-social"><SocialIcons /></div>
+    <a class="mk-resume-link" href={docHref(PROFILE.resumePdf)} target="_blank" rel="noopener noreferrer" aria-label="Resume (opens in a new tab)" title="Resume">
+      <Icon name="document" size="1.15rem" />
+    </a>
+    <ThemeSelect />
+    {!hasSidebar && (
+      <button class="mk-menu-toggle" popovertarget="mk-menu" aria-label="Portfolio menu">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 5h18M3 12h18M3 19h18"/>
+        </svg>
+      </button>
+      <nav popover="auto" id="mk-menu" aria-label="Portfolio menu">
+        <a href={docHref('getting-started/tech-stack/')}>Tech stack</a>
+        <a href={docHref('record/credentials/')}>Education &amp; credentials</a>
+      </nav>
+    )}
+  </div>
+</div>

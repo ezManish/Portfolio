@@ -1,0 +1,22 @@
+---
+import type { ProjectSpec } from '../data/portfolio';
+interface Props { project: ProjectSpec }
+const { project } = Astro.props;
+---
+
+<div class="mk-project-summary not-content">
+  <div class="mk-project-meta">
+    <span>{project.date}</span>
+    <span>{project.role}</span>
+  </div>
+  <div class="mk-project-description"><slot /></div>
+  <dl class="mk-metrics-strip">
+    {project.metrics.map(({ label, value }) => (
+      <div class="mk-metric-box">
+        <dt class="mk-metric-label">{label}</dt>
+        <dd class="mk-metric-val">{value}</dd>
+      </div>
+    ))}
+  </dl>
+  <div class="mk-actions"><slot name="links" /></div>
+</div>

@@ -1,0 +1,77 @@
+---
+title: pdf-to-images-cli
+description: High-performance PyPI Python library, CLI utility, and Dockerized FastAPI microservice for parallel PDF rasterization.
+---
+
+import { LinkButton, Tabs, TabItem } from '@astrojs/starlight/components';
+import ShotGallery from '../../../components/ShotGallery.astro';
+import ProjectSummary from '../../../components/ProjectSummary.astro';
+import { PROJECTS } from '../../../data/portfolio';
+
+export const project = PROJECTS.find((p) => p.slug === 'pdf-to-images-cli') ?? PROJECTS[0];
+
+<ProjectSummary project={project}>
+  Convert PDF pages to images from Python, the command line or a Dockerized FastAPI service. The MIT-licensed package divides the work across processes using PyMuPDF and Pillow.
+  <Fragment slot="links">
+    <LinkButton href="https://pypi.org/project/pdf-to-images-cli/" target="_blank" rel="noopener noreferrer" variant="primary">PyPI Package</LinkButton>
+    <LinkButton href="https://github.com/ezManish/pdf-to-images-cli" target="_blank" rel="noopener noreferrer" variant="secondary" icon="github">GitHub</LinkButton>
+    <LinkButton href="https://github.com/ezManish/pdf-to-images-cli/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer" variant="secondary">CI workflow</LinkButton>
+  </Fragment>
+</ProjectSummary>
+
+## Architecture Flow
+
+```text
+Input PDF ──┬──▶ CLI: pdf-to-image report.pdf --workers 8 --pages "1,3,5-10"
+            ├──▶ Python API: pdf_to_images(pdf_path, fmt="png", workers=4)
+            └──▶ FastAPI HTTP (/convert -> ZIP | /convert/json -> Base64)
+                      │
+                      ▼
+       Multi-Process PyMuPDF + Pillow Worker Pool
+                      │
+                      ▼
+       10+ Formats (PNG, JPG, WEBP, TIFF, BMP, GIF, PGM/PBM/PPM/PAM)
+```
+
+## Usage & Microservice Mode
+
+<Tabs syncKey="pdf-usage">
+  <TabItem label="CLI Usage">
+    ```bash
+    # Install from PyPI and rasterize across 8 parallel CPU workers
+    pip install pdf-to-images-cli
+    pdf-to-image large_document.pdf --workers 8 --format webp --dpi 200 --progress
+    ```
+  </TabItem>
+  <TabItem label="FastAPI Server">
+    ```bash
+    # Start containerized or local Uvicorn HTTP server
+    uvicorn api:app --host 0.0.0.0 --port 8000
+
+    # Convert PDF to zipped images via REST API
+    curl -X POST "http://localhost:8000/convert" \
+      -F "file=@sample.pdf" -F "workers=4" -o pages.zip
+    ```
+  </TabItem>
+</Tabs>
+
+## Worker benchmarks
+
+The test uses a 113-page PDF at 200 DPI.
+
+| Workers | Mode | Execution Time | Throughput | Speedup |
+|---:|---|---:|---:|---:|
+| `1` | Sequential Baseline | `24.84 s` | `4.55 pages/sec` | `1.00x` |
+| `2` | Parallel (`2` workers) | `13.04 s` | `8.66 pages/sec` | `1.90x` |
+| `4` | Parallel (`4` workers) | `7.06 s` | `16.00 pages/sec` | `3.52x` |
+| `8` | Parallel (`8` workers) | `4.59 s` | `24.64 pages/sec` | `5.42x` |
+
+## Key Capabilities
+
+- Supports arbitrary page subsets (`-p "1,3,5-10"`), vertical page stitching (`--combine`), grayscale rendering, and `10+` image codecs.
+- Ships interactive OpenAPI / Swagger UI on FastAPI `/docs`, `/health`, `/convert`, and `/convert/json`.
+- Validated by automated Pytest unit suites in GitHub Actions CI.
+
+## Interface Captures
+
+<ShotGallery title={project.shortTitle} shots={project.screenshots} />

@@ -1,0 +1,69 @@
+---
+title: TRAJECT
+description: Smart India Hackathon 2026 (PS 26152 — NTRO) social media analytics, multi-perspective narrative intelligence, and trend forecasting platform.
+---
+
+import { LinkButton } from '@astrojs/starlight/components';
+import ShotGallery from '../../../components/ShotGallery.astro';
+import ProjectSummary from '../../../components/ProjectSummary.astro';
+import { PROJECTS } from '../../../data/portfolio';
+
+export const project = PROJECTS.find((p) => p.slug === 'traject') ?? PROJECTS[0];
+
+<ProjectSummary project={project}>
+  Built for NTRO’s Smart India Hackathon challenge 26152, TRAJECT groups social media posts into trends, identifies different viewpoints and forecasts how stories spread over 6 and 24 hours.
+  <Fragment slot="links">
+    <LinkButton href="https://github.com/ezManish/Traject" target="_blank" rel="noopener noreferrer" variant="primary" icon="github">GitHub</LinkButton>
+  </Fragment>
+</ProjectSummary>
+
+## Problem & Architecture Strategy
+
+Large-scale OSINT monitoring frequently fails due to cross-channel message duplication, opaque black-box LLM scores lacking evidence trails, and conflating a broad topic (**Trend**) with distinct underlying stances or factions (**Narratives**).
+
+TRAJECT decouples collection from serving via a strict **27-field `CanonicalMessage` Pydantic v2 contract** and Snappy-compressed Apache Parquet lakehouse. Batch ML stages execute deterministically with SQLite SHA-256 caching and serve results over `11` typed FastAPI `/api/v1` routers and live WebSockets.
+
+```text
+Collectors (Telegram MTProto 70 sources · Discord · Meta Threads · JSONL Replay)
+       │
+       ▼
+CanonicalMessage (27-field Pydantic v2) ─▶ 4-Gate Quality + First-Wins Dedup ─▶ Snappy Parquet
+       │
+       ▼
+Batch ML Pipeline (MiniLM-L12-v2 384d + HDBSCAN + RoBERTa + 4G Scoring + Jaccard Lineage)
+       │
+       ├──▶ FastAPI (/api/v1/*) + Supabase JWKS RBAC ──▶ Public Portal & NTRO Analyst Console
+       └──▶ WebSocket Hub (/api/v1/ws/live) ───────────▶ Aiogram 3.x Operational Alert Bot
+```
+
+## Pipeline & Serving Workflow
+
+```bash
+# Normalize raw JSONL into Snappy Parquet + 4-gate quality audit
+python -m app.storage.parquet --input ../data/raw/telegram \
+  --output ../data/processed/telegram/telegram_messages.parquet --overwrite
+
+# Run deterministic 4A-4H ML pipeline & generate 24h emerging forecasts
+python -m app.ml.pipeline.orchestrator \
+  --parquet ../data/processed/telegram/telegram_messages.parquet \
+  --output ../data/processed/telegram/telegram-analytics-artifact.json --overwrite
+python scripts/run_milestone_8d_forecast.py
+
+# Serve 11 typed /api/v1 REST routers + /api/v1/ws/live
+uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+## Verified Telemetry & Test Suites
+
+| Subsystem | Measured Output |
+|---|---|
+| **Telegram Corpus Coverage** | `70` enabled sources across `9` domains · `10,444+` canonical records |
+| **Viewpoint Resolution** | `331` semantic trends branched into `712` stance-aware narratives |
+| **6-Cutoff Walk-Forward Backtest** | `0.7171` ROC-AUC · `0.8000` Precision@10 (`24h`/`6h` hybrid horizon) |
+| **Automated Verification** | `424` `pytest` tests (`54` files) + `46` frontend integration & security tests |
+
+## Interface Captures
+
+The public portal shows filtered results. TRAJECT uses Supabase JWKS to verify access tokens and restricts the NTRO Analyst Console by role. Analysts can explore the Three.js globe, trace how stories spread in React Flow, and receive live alerts.
+
+<ShotGallery title={project.shortTitle} shots={project.screenshots} />

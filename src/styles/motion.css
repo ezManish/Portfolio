@@ -1,0 +1,154 @@
+/* Motion is optional. The static theme owns layout and all final states. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root {
+    --mk-quick: 130ms;
+    --mk-move: 190ms;
+    --mk-ease: cubic-bezier(.2, .75, .25, 1);
+  }
+
+  /* Keep native history, fragment navigation and Starlight's initialization. */
+  @view-transition { navigation: auto; }
+  /* The transition snapshot can include the vertical scrollbar's width. */
+  :root:active-view-transition { overflow-x: clip; }
+  ::view-transition-group(root) { animation-duration: 160ms; }
+
+  @keyframes mk-arrive {
+    from { opacity: .25; translate: 0 6px; }
+  }
+  @keyframes mk-fade {
+    from { opacity: .4; }
+  }
+
+  .tc-hero-centered > * { animation: mk-arrive 250ms var(--mk-ease) backwards; }
+  .tc-hero-sub { animation-delay: 40ms; }
+  .tc-hero-actions { animation-delay: 80ms; }
+
+  /* Finish as soon as the first 72px of the section enter the viewport. */
+  @supports (animation-timeline: view()) and (animation-range: entry 0px entry 72px) {
+    @keyframes mk-in-view {
+      from { opacity: .65; translate: 0 6px; }
+    }
+    :is(.tc-spring-features, .tc-docs-grid, .achievement-quote):not(:focus-within) {
+      animation-name: mk-in-view;
+      animation-timing-function: ease-out;
+      animation-fill-mode: backwards;
+      animation-timeline: view();
+      animation-range: entry 0px entry 72px;
+    }
+  }
+
+  /* Keep tab widths and the code viewport stationary as the example changes. */
+  starlight-tabs [role='tab'] { transition: color var(--mk-quick); }
+  starlight-tabs [role='tab']::after { transition: scale var(--mk-move) var(--mk-ease); }
+  starlight-tabs [role='tabpanel']:not([hidden]) > .expressive-code {
+    animation: mk-fade var(--mk-move) ease-out;
+  }
+  .tc-levelup-copy { animation: mk-arrive 220ms var(--mk-ease); }
+
+  /* Native disclosures retain their keyboard behavior and intrinsic size. */
+  .mk-skills summary svg, summary .caret, starlight-theme-select .caret {
+    transition: transform var(--mk-move) var(--mk-ease);
+  }
+  starlight-theme-select select:open + .caret { transform: rotate(180deg); }
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    :is(.mk-skills, .sidebar-content) details::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      transition: block-size var(--mk-move) var(--mk-ease),
+        content-visibility var(--mk-move) allow-discrete;
+    }
+    :is(.mk-skills, .sidebar-content) details[open]::details-content { block-size: auto; }
+  }
+
+  /* Animate the opened surface, never the fixed header or the picker anchor. */
+  @keyframes mk-menu-in {
+    from { opacity: .35; translate: 0 -4px; }
+  }
+  #mk-menu:popover-open, .sidebar-pane:popover-open, mobile-starlight-toc details[open] .dropdown {
+    animation: mk-menu-in var(--mk-move) var(--mk-ease);
+  }
+  starlight-theme-select select::picker(select) {
+    animation: mk-fade var(--mk-quick) ease-out;
+  }
+
+  :is(site-search dialog, .mk-lightbox),
+  :is(site-search dialog, .mk-lightbox)::backdrop {
+    opacity: 0;
+    transition: opacity var(--mk-quick) ease-out;
+    transition: opacity var(--mk-quick) ease-out, display var(--mk-quick) allow-discrete,
+      overlay var(--mk-quick) allow-discrete;
+  }
+  :is(site-search dialog, .mk-lightbox)[open],
+  :is(site-search dialog, .mk-lightbox)[open]::backdrop { opacity: 1; }
+  @starting-style {
+    :is(site-search dialog, .mk-lightbox)[open],
+    :is(site-search dialog, .mk-lightbox)[open]::backdrop { opacity: 0; }
+  }
+  @keyframes mk-preview {
+    from { scale: .98; }
+  }
+  .mk-lightbox[open] .mk-lightbox-card { animation: mk-preview var(--mk-move) var(--mk-ease); }
+  site-search dialog[open] .dialog-frame { animation: mk-menu-in var(--mk-move) var(--mk-ease); }
+
+  /* A permit or quota slot changes independently of its neighbors. */
+  .mk-pg-bar::before { transition: scale var(--mk-move) var(--mk-ease); }
+  .mk-pg-status > span {
+    display: block;
+    animation: mk-arrive var(--mk-move) var(--mk-ease);
+  }
+
+  /* Hover and press feedback uses transforms so adjacent controls stay put. */
+  :is(.sidebar-content a, starlight-toc a, .mk-tools a, .tc-footer a,
+      [data-open-modal], .mk-skills details, .mk-skills summary, .mk-skills strong,
+      .sl-link-card .title, .pagination-links a, .link-title, .mk-gallery .controls button,
+      .mk-pg-pill, .sl-markdown-content tbody tr) {
+    transition: color var(--mk-quick), background-color var(--mk-quick),
+      border-color var(--mk-quick), opacity var(--mk-quick);
+  }
+  :is(.sl-link-button, .mk-pg-btn, .mk-lightbox-close, .tc-spring-card,
+      .sl-link-card, .shot-card, .mk-badge-card) {
+    transition: transform var(--mk-move) var(--mk-ease), color var(--mk-quick),
+      background-color var(--mk-quick), border-color var(--mk-quick), opacity var(--mk-quick);
+  }
+  :is(.site-title img, .tc-spring-icon, .mk-tools a svg, .pagination-links svg, .mk-gallery .controls svg) {
+    transition: transform var(--mk-move) var(--mk-ease);
+  }
+  :is(.tc-text-link, .mk-links-row a, .tc-footer-col a) {
+    text-decoration: underline transparent;
+    text-underline-offset: .3em;
+    transition: color var(--mk-quick), text-decoration-color var(--mk-quick),
+      text-underline-offset var(--mk-move) var(--mk-ease);
+  }
+  :is(.tc-text-link, .mk-links-row a, .tc-footer-col a):is(:hover, :focus-visible) {
+    text-decoration-color: currentColor;
+    text-underline-offset: .18em;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .site-title:hover img { transform: scale(1.05) rotate(-4deg); }
+    .mk-tools a:hover svg, .sl-link-button:hover { transform: translateY(-1px); }
+    :is(.tc-spring-card, .sl-link-card, .shot-card, .mk-badge-card):hover {
+      transform: translateY(-2px);
+    }
+    .tc-spring-card:hover .tc-spring-icon { transform: scale(1.045); }
+    .pagination-links [rel='prev']:hover svg,
+    .mk-gallery [data-prev][aria-disabled='false']:hover svg { transform: translateX(-3px); }
+    .pagination-links [rel='next']:hover svg,
+    .mk-gallery [data-next][aria-disabled='false']:hover svg { transform: translateX(3px); }
+  }
+  :is(.sl-link-button, .mk-pg-btn:enabled, .mk-lightbox-close,
+      .tc-spring-card, .sl-link-card, .shot-card, .mk-badge-card):active {
+    transform: scale(.987);
+    transition-duration: 75ms;
+  }
+}
+
+/* Also opt out of transitions supplied by Starlight and its code blocks. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

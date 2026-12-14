@@ -1,0 +1,57 @@
+---
+title: Overview & Bio
+description: Engineering background, academic record at Galgotias University, core backend tracks, and direct contact channels for Manish Kumar (ezManish).
+---
+
+import { PROFILE, CREDENTIALS } from '../../../data/portfolio';
+
+<div class="mk-profile-header not-content">
+  <img
+    src={PROFILE.portrait}
+    alt={`${PROFILE.name} portrait`}
+    class="mk-profile-avatar"
+    width="1024"
+    height="1536"
+  />
+  <div class="mk-profile-meta">
+    <h2>{PROFILE.name}</h2>
+    <p><span class="mk-degree-full">{CREDENTIALS.education.degree}</span><span class="mk-degree-short">{PROFILE.degree}</span></p>
+    <p>{CREDENTIALS.education.institution}</p>
+    <p>{CREDENTIALS.education.duration} · CGPA {CREDENTIALS.education.cgpa}</p>
+  </div>
+  <div class="mk-links-row">
+    <a href={PROFILE.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href={PROFILE.links.mailto}>Email</a>
+    <a href={PROFILE.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </div>
+</div>
+
+I’m a computer science undergraduate at Galgotias University. I work on backend services, data pipelines, and tools for developers.
+
+## Engineering focus
+
+- **Backend systems.** I co-authored [TrafficControl](../../projects/trafficcontrol/), a Spring Boot framework that checks rate limits and concurrency in one Redis operation.
+- **Data pipelines.** [TRAJECT](../../projects/traject/) uses Parquet, MiniLM, and HDBSCAN to identify distinct viewpoints within a trend.
+- **Developer tools.** My [PDF conversion CLI](../../projects/pdf-to-images-cli/) divides pages among worker processes. Eight workers cut a 113-page benchmark from 24.84 to 4.59 seconds.
+- **Open source.** I contributed to seven upstream repositories during [GSSoC ’26](../../record/open-source/) and became a collaborator on AlgoBuddy.
+
+## Technical focus by language
+
+| Track | Primary Stack | Architectural Scope |
+|---|---|---|
+| **Java & Spring Boot** | `Java 17/21+`, `Spring Boot 3.5`, `Redis Lua`, `MySQL 8`, `Flyway` | Distributed rate limiting (`GCRA`, `Token Bucket`), concurrency permit leases, 3-role RBAC state machines, and AES-GCM vault encryption. |
+| **Python, FastAPI & ML** | `Python 3.11+`, `FastAPI`, `Parquet`, `MiniLM`, `HDBSCAN`, `PyMuPDF` | Multi-worker CPU rasterization, Pydantic canonical message normalization, deterministic NLP clustering, and live WebSocket alerts. |
+| **Systems & Algorithms** | `C++`, `C`, `Linux CLI`, `Git`, `PostgreSQL` | `450+` DSA solutions (`1600+` peak LeetCode rating), OS multithreading fundamentals, and collaborative PR workflows. |
+
+## At a glance
+
+| Metric | Verified Value | Context |
+|---|---:|---|
+| **University CGPA** | `8.64 / 10` | Galgotias University, Greater Noida (`2024 – 2028`) |
+| **Documented Systems** | `6` | TrafficControl, TRAJECT, pdf-to-images-cli, CuratiX Vault, Memoize, Aegis |
+| **GSSoC '26 Rank** | `#34` (`S-Tier`) | `100+` merged pull requests across `7` upstream open-source repositories |
+| **Competitive Coding** | `450+` solved | Peak LeetCode contest rating `1600+` |
+
+## Contact
+
+Email me at [manishkumarmgs019@gmail.com](mailto:manishkumarmgs019@gmail.com), explore my work on [GitHub](https://github.com/ezManish), or connect on [LinkedIn](https://www.linkedin.com/in/manish-kumar-16a2b932a/).

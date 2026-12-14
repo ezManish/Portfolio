@@ -1,0 +1,104 @@
+---
+import { PROFILE } from '../data/portfolio';
+import { docHref } from '../utils/links';
+---
+
+<div class="tc-footer-wrap">
+  <footer class="tc-footer" aria-label="Site Footer">
+    <div class="tc-footer-grid">
+      <div class="tc-footer-brand">
+        <a href={docHref('')} class="tc-footer-title">
+          <img src={docHref('favicon.svg')} alt="" width="24" height="24" />
+          <span>Manish Kumar</span>
+        </a>
+        <p>
+          Computer science student at Galgotias University. I build backend systems and developer tools.
+        </p>
+      </div>
+
+      <div class="tc-footer-col">
+        <h3>Overview</h3>
+        <ul>
+          <li><a href={docHref('getting-started/overview/')}>About &amp; Bio</a></li>
+          <li><a href={docHref('getting-started/tech-stack/')}>Tech Stack &amp; Fundamentals</a></li>
+          <li><a href={docHref('record/open-source/')}>Open Source (GSSoC '26)</a></li>
+          <li><a href={docHref('record/credentials/')}>Education &amp; Credentials</a></li>
+        </ul>
+      </div>
+
+      <div class="tc-footer-col">
+        <h3>Projects</h3>
+        <ul>
+          <li><a href={docHref('projects/trafficcontrol/')}>TrafficControl</a></li>
+          <li><a href={docHref('projects/traject/')}>TRAJECT</a></li>
+          <li><a href={docHref('projects/pdf-to-images-cli/')}>pdf-to-images-cli</a></li>
+          <li><a href={docHref('projects/overview/')}>All projects</a></li>
+        </ul>
+      </div>
+
+      <div class="tc-footer-col">
+        <h3>Connect</h3>
+        <ul>
+          <li><a href="https://github.com/ezManish" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="mailto:manishkumarmgs019@gmail.com">Email</a></li>
+          <li><a href="https://www.linkedin.com/in/manish-kumar-16a2b932a/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href={docHref(PROFILE.resumePdf)} target="_blank" rel="noopener noreferrer">Resume<span class="sr-only"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tc-footer-bottom">
+      <span>Manish Kumar (ezManish) · Greater Noida, Uttar Pradesh, India</span>
+      <span class="tc-arch-note">
+        P.S. I use Arch, btw.
+        <img src={docHref('images/profile/arch-mark.svg')} alt="" width="14" height="14" />
+      </span>
+    </div>
+  </footer>
+</div>
+
+<dialog id="mk-lightbox" class="mk-lightbox" aria-labelledby="mk-lightbox-caption">
+  <div class="mk-lightbox-card">
+    <div class="mk-lightbox-bar">
+      <span id="mk-lightbox-caption">Preview</span>
+      <button id="mk-lightbox-close" type="button" class="mk-lightbox-close">Close</button>
+    </div>
+    <div class="mk-lightbox-body">
+      <a id="mk-original" target="_blank" rel="noopener" aria-label="Open full-size image in a new tab">
+        <img id="mk-lightbox-img" alt="" />
+      </a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const lightbox = document.getElementById('mk-lightbox');
+  const original = document.getElementById('mk-original');
+  const lbImg = document.getElementById('mk-lightbox-img');
+  const lbCap = document.getElementById('mk-lightbox-caption');
+  const lbClose = document.getElementById('mk-lightbox-close');
+  if (lightbox instanceof HTMLDialogElement && original && lbImg && lbCap && lbClose) {
+    document.addEventListener('click', (event) => {
+      const trigger = event.target instanceof Element ? event.target.closest('[data-lightbox-src]') : null;
+      if (!trigger) return;
+      const src = trigger.getAttribute('data-lightbox-src');
+      const title = trigger.getAttribute('data-lightbox-caption') || 'Preview';
+      if (!src) return;
+      original.setAttribute('href', src);
+      lbImg.setAttribute('src', src);
+      lbImg.setAttribute('alt', title);
+      lbCap.textContent = title;
+      lightbox.showModal();
+    });
+
+    lbClose.addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
+    // Keep the image in place through the native dialog's exit transition.
+    lightbox.addEventListener('close', async () => {
+      await Promise.allSettled(lightbox.getAnimations().map((animation) => animation.finished));
+      if (!lightbox.open) lbImg.removeAttribute('src');
+    });
+  }
+</script>

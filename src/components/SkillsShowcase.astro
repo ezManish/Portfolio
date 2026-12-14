@@ -1,0 +1,40 @@
+---
+import { SKILLS, type SkillItem } from '../data/portfolio';
+
+const categories: Record<SkillItem['category'], string> = {
+  language: 'Languages',
+  web: 'Web',
+  backend: 'Backend',
+  tool: 'Tools',
+  hosting: 'Hosting',
+};
+const groups = Object.entries(categories).map(([category, title]) => ({
+  title, skills: SKILLS.filter((skill) => skill.category === category),
+}));
+---
+
+<div class="mk-skills not-content">
+  {groups.map(({ title, skills }) => (
+    <details>
+      <summary>
+        <strong>{title}</strong>
+        <span class="mk-skill-list">
+          {skills.map(({ icon, name }) => (
+            <span>
+              <img src={icon} alt="" width="20" height="20" />
+              {name}
+            </span>
+          ))}
+        </span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </summary>
+      <dl>
+        {skills.map(({ name, note }) => (
+          <div><dt>{name}</dt><dd>{note}</dd></div>
+        ))}
+      </dl>
+    </details>
+  ))}
+</div>

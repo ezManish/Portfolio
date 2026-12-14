@@ -1,0 +1,127 @@
+---
+title: TrafficControl
+description: Declarative distributed rate limiting, concurrency permit leases, and adaptive load shedding for Java 21+ and Spring Boot 3.5.x.
+---
+
+import { LinkButton, Tabs, TabItem } from '@astrojs/starlight/components';
+import TrafficControlPlayground from '../../../components/TrafficControlPlayground';
+import ProjectSummary from '../../../components/ProjectSummary.astro';
+import { PROJECTS } from '../../../data/portfolio';
+
+export const project = PROJECTS.find((p) => p.slug === 'trafficcontrol') ?? PROJECTS[0];
+
+<ProjectSummary project={project}>
+  A Java 21 and Spring Boot 3.5 framework for distributed rate limiting. It checks request quotas and concurrency limits together and adapts to load using AIMD.
+  <Fragment slot="links">
+    <LinkButton href="https://github.com/ezManish/spring-boot-rate-limiting-framework" target="_blank" rel="noopener noreferrer" variant="primary" icon="github">GitHub</LinkButton>
+    <LinkButton href="https://ezmanish.github.io/spring-boot-rate-limiting-framework/" target="_blank" rel="noopener noreferrer" variant="secondary" icon="open-book">Documentation</LinkButton>
+    <LinkButton href="https://central.sonatype.com/artifact/io.github.ezmanish/trafficcontrol-bom" target="_blank" rel="noopener noreferrer" variant="secondary">Maven Central</LinkButton>
+  </Fragment>
+</ProjectSummary>
+
+## Problem & Design Goals
+
+Multi-rule endpoint protection — such as enforcing a short `1s` burst cap alongside a sustained `1m` quota and an active in-flight concurrency ceiling — leaks quota or races when rules execute across separate Redis round-trips.
+
+TrafficControl isolates pure algorithm math inside a zero-dependency core module (`trafficcontrol-core`) and evaluates up to **8 rate rules + 1 concurrency lease** in a single atomic local striped lock or Redis Lua `EVALSHA` commit (`tc_decide.lua`).
+
+## Architecture & Request Flow
+
+```text
+HTTP Request ─▶ Spring MVC Interceptor (@RateLimit / @RateLimitPolicy / YAML)
+                       │
+                       ▼
+           Key Resolver (IP / User / API Key / SpEL)
+                       │
+          ┌────────────┴────────────┐
+          ▼ (store: local)          ▼ (store: redis / cluster)
+  trafficcontrol-store-local   trafficcontrol-store-redis
+  (Caffeine + striped locks)   (Lettuce + atomic tc_decide.lua)
+          │                         │
+          └────────────┬────────────┘
+                       ▼
+        Allow + RateLimit-* Headers OR HTTP 429/503 (RFC 9457) + Micrometer
+```
+
+## Interactive Atomic Lua Simulation
+
+Send up to four requests per ten seconds, with two requests in flight at once. When both permits are in use, `tc_decide.lua` rejects the next request without consuming rate quota.
+
+<TrafficControlPlayground client:load />
+
+## Usage Examples
+
+<Tabs syncKey="tc-usage">
+  <TabItem label="Controller.java">
+    ```java
+    @RestController
+    @RequestMapping("/api")
+    public class OrderController {
+
+      // Atomic multi-rule cap: max 5/sec AND max 100/min in one evaluation
+      @GetMapping("/search")
+      @RateLimit(
+          key = RateLimitKey.API_KEY,
+          apiKeyHeader = "X-API-Key",
+          rules = {
+            @Limit(id = "burst", requests = 5, window = "1s", algorithm = Algorithm.GCRA),
+            @Limit(id = "sustained", requests = 100, window = "1m", algorithm = Algorithm.SLIDING_WINDOW_COUNTER)
+          })
+      public Map<String, String> search() {
+        return Map.of("status", "ok");
+      }
+    }
+    ```
+  </TabItem>
+  <TabItem label="application.yml (Redis Cluster)">
+    ```yaml
+    trafficcontrol:
+      store: redis
+      headers:
+        style: BOTH
+      redis:
+        cluster: true
+        url: redis://node1:7000,redis://node2:7000
+        namespace: orders-service
+      policies:
+        login:
+          key: IP
+          fail-mode: FAIL_CLOSED
+          rules:
+            - id: per-min
+              algorithm: SLIDING_WINDOW_LOG
+              requests: 3
+              window: 1m
+    ```
+  </TabItem>
+</Tabs>
+
+## Published Maven Central Artifacts
+
+The Apache-2.0 release uses `io.github.ezmanish:trafficcontrol-bom:0.1.0` to align module versions.
+
+| Artifact | Purpose |
+|---|---|
+| `trafficcontrol-bom` | Bill of Materials aligning all module versions (`0.1.0`) |
+| `trafficcontrol-spring-boot-starter` | Auto-configuration, MVC `RateLimitInterceptor`, Admin API & validation rules `V-001` through `V-030` |
+| `trafficcontrol-core` | Pure-Java engine, 5 algorithms, adaptive AIMD controller & SPIs (zero external deps) |
+| `trafficcontrol-store-local` | Caffeine-backed in-memory `LocalRateLimitStore` with striped locking |
+| `trafficcontrol-store-redis` | Standalone Redis & Redis Cluster enforcement via Lettuce + `tc_decide.lua` |
+| `trafficcontrol-metrics` | 10 Micrometer counters/timers, Actuator health indicator & hashed JSON decision logs |
+
+## Verified Benchmarks
+
+These benchmarks ran on an AMD Ryzen 5 5600H with OpenJDK 21. The Redis tests used a local Docker container running `redis:7`.
+
+| Execution Mode | Throughput | Latency (p50) | Notes |
+|---|---:|---:|---|
+| **In-Process JMH (`local`)** | `3.98–4.04 ops/µs` | `~0.23–0.24 µs` | `~4M decisions/s` across `TOKEN_BUCKET`, `GCRA`, `FIXED_WINDOW`, `SLIDING_WINDOW_COUNTER` |
+| **Live Redis `EVALSHA` (single rule)** | `9,110–12,371 ops/s` | `78.5–102.0 µs` | Synchronous roundtrips across 16 client keys |
+| **Live Redis `EVALSHA` (4 atomic rules)** | `9,138.2 ops/s` | `105.3 µs` | `p95: 137.8 µs` inside one atomic Lua execution |
+
+## Engineering Highlights
+
+- One-annotation onboarding via `@RateLimit(...)`, `@RateLimitPolicy("name")`, or YAML URL `rules[]`.
+- Conformance-tested across `TOKEN_BUCKET`, `GCRA` (`LEAKY_BUCKET`), `FIXED_WINDOW`, `SLIDING_WINDOW_COUNTER`, and `SLIDING_WINDOW_LOG`.
+- Standards-compliant RFC 9457 `application/problem+json` rejections with `X-RateLimit-*` and `RateLimit-*` headers.
+- Live Admin REST API with `ETag` / `If-Match` optimistic locking, snapshot rollback, audit history, and Redis Pub/Sub policy synchronization.

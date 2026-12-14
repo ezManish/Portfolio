@@ -1,0 +1,48 @@
+---
+import DefaultFooter from '@astrojs/starlight/components/Footer.astro';
+import { CREDENTIALS, OPEN_SOURCE } from '../data/portfolio';
+
+const { entry } = Astro.locals.starlightRoute;
+const isHome = entry.id === '' || entry.id === 'index' || entry.id === 'index.mdx';
+---
+
+{isHome && (
+  <blockquote class="achievement-quote">
+    <svg viewBox="0 0 88 76" fill="currentColor" aria-hidden="true">
+      <path d="M0 76V41Q0 1 36 0V15Q18 16 18 40H36V76ZM52 76V41Q52 1 88 0V15Q70 16 70 40H88V76Z" />
+    </svg>
+    <p>
+      I ranked {OPEN_SOURCE.rank} globally in GirlScript Summer of Code 2026 with {OPEN_SOURCE.mergedPrs} pull requests
+      merged across {OPEN_SOURCE.repoCount} open-source projects. I also won the GDG TechSprint 2026 hackathon
+      and reached a peak LeetCode contest rating of {CREDENTIALS.dsa.leetcodeRating}.
+    </p>
+  </blockquote>
+)}
+
+{/* PageFrame owns the site footer. Keep article pagination in the reading column. */}
+{!entry.data.hero && <DefaultFooter {...Astro.props} />}
+
+<style>
+  .achievement-quote {
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    padding: clamp(2rem, 3vw, 3rem) var(--sl-content-pad-x);
+    color: var(--sl-color-accent);
+    text-align: center;
+  }
+
+  .achievement-quote svg {
+    display: block;
+    width: clamp(3rem, 6vw, 5.5rem);
+    margin: 0 auto clamp(1.25rem, 2.6vw, 2.5rem);
+    color: #6db33f;
+  }
+
+  .achievement-quote p {
+    max-width: 78rem;
+    margin: 0 auto;
+    font-size: clamp(1.2rem, 2vw, 1.8rem);
+    font-weight: 700;
+    line-height: 1.55;
+    text-wrap: balance;
+  }
+</style>

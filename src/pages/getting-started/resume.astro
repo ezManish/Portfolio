@@ -1,0 +1,7 @@
+---
+import { PROFILE } from '../../data/portfolio';
+import { docHref } from '../../utils/links';
+
+// Keep existing bookmarks working without loading an embedded viewer.
+return Astro.redirect(docHref(PROFILE.resumePdf), 301);
+---

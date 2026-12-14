@@ -1,0 +1,131 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+
+interface Props {
+  label: string;
+  count: number;
+  type?: 'shots' | 'badges';
+}
+
+const { label, count, type = 'badges' } = Astro.props;
+---
+
+{count <= 3 ? (
+  <div class:list={['not-content', type === 'shots' ? 'shot-grid' : 'mk-badge-grid']}>
+    <slot />
+  </div>
+) : (
+  <section class="mk-gallery not-content" aria-label={label}>
+    <div class="track"><slot /></div>
+    <div class="controls" hidden>
+      <button type="button" data-prev>
+        <Icon name="left-arrow" /> Previous image
+      </button>
+      <button type="button" data-next>
+        Next image <Icon name="right-arrow" />
+      </button>
+    </div>
+  </section>
+)}
+
+<style>
+  .mk-gallery {
+    container-type: inline-size;
+    margin-block: 1rem 2rem;
+  }
+  .track {
+    --visible: 3;
+    --gap: 1rem;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% + var(--gap)) / var(--visible) - var(--gap));
+    gap: var(--gap);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--sl-color-gray-4) var(--tc-feat-bg);
+    padding-block: .25rem .5rem;
+  }
+  @container (width < 33rem) {
+    .track { --visible: 2; }
+  }
+  @container (width < 23rem) {
+    .track { --visible: 1; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .track { scroll-behavior: smooth; }
+  }
+  .track > :global(button) {
+    scroll-snap-align: start;
+    outline-offset: -3px;
+  }
+  .track :global(.mk-badge-sub) {
+    margin-top: auto;
+  }
+  .track :global(.shot-media) {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+  }
+  .controls:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--sl-color-gray-3);
+    font-size: .875rem;
+  }
+  .controls button {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--sl-color-text-accent);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .controls button[aria-disabled="true"] {
+    color: var(--sl-color-gray-3);
+    opacity: .65;
+    cursor: default;
+  }
+  .controls button[aria-disabled="false"]:hover {
+    text-decoration: underline;
+    text-underline-offset: .25em;
+  }
+</style>
+
+<script>
+  for (const gallery of document.querySelectorAll<HTMLElement>('.mk-gallery')) {
+    const track = gallery.querySelector<HTMLElement>('.track')!;
+    const controls = gallery.querySelector<HTMLElement>('.controls')!;
+    const previous = controls.querySelector('button[data-prev]')!;
+    const next = controls.querySelector('button[data-next]')!;
+    const cards = track.querySelectorAll('button');
+    let step = 0;
+
+    function update() {
+      const remaining = track.scrollWidth - track.clientWidth - track.scrollLeft;
+      previous.setAttribute('aria-disabled', String(track.scrollLeft <= 1));
+      next.setAttribute('aria-disabled', String(remaining <= 1));
+    }
+
+    new ResizeObserver(() => {
+      step = cards[1].offsetLeft - cards[0].offsetLeft;
+      update();
+      controls.hidden = false;
+    }).observe(track);
+    track.addEventListener('scroll', update);
+    previous.addEventListener('click', () => {
+      if (previous.getAttribute('aria-disabled') === 'false') track.scrollBy({ left: -step });
+    });
+    next.addEventListener('click', () => {
+      if (next.getAttribute('aria-disabled') === 'false') track.scrollBy({ left: step });
+    });
+  }
+</script>

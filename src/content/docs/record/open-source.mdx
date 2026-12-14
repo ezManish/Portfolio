@@ -1,0 +1,62 @@
+---
+title: "Open Source (GSSoC '26)"
+description: GirlScript Summer of Code 2026 record — Global Rank #34, S-Tier contributor tier, 100+ merged pull requests across 7 upstream repositories, and AlgoBuddy Collaborator promotion.
+---
+
+import ImageGallery from '../../../components/ImageGallery.astro';
+import { OPEN_SOURCE } from '../../../data/portfolio';
+
+I contributed to seven projects during GirlScript Summer of Code 2026 and became a collaborator on AlgoBuddy.
+
+<div class="mk-metrics-strip not-content">
+  <div class="mk-metric-box">
+    <div class="mk-metric-label">Global Rank</div>
+    <div class="mk-metric-val">{OPEN_SOURCE.rank}</div>
+  </div>
+  <div class="mk-metric-box">
+    <div class="mk-metric-label">Contributor Tier</div>
+    <div class="mk-metric-val">{OPEN_SOURCE.tier}</div>
+  </div>
+  <div class="mk-metric-box">
+    <div class="mk-metric-label">Merged PRs</div>
+    <div class="mk-metric-val">{OPEN_SOURCE.mergedPrs}</div>
+  </div>
+  <div class="mk-metric-box">
+    <div class="mk-metric-label">Repositories</div>
+    <div class="mk-metric-val">{OPEN_SOURCE.repoCount} Upstream</div>
+  </div>
+</div>
+
+## Upstream Repository Contributions
+
+I contributed to **easemotion-css** during GSSoC ’26. It is an external open-source project. I did not create or own it.
+
+| Repository | Role / Attribution | Engineering Scope |
+|---|---|---|
+| **AlgoBuddy** | Collaborator (Promoted from Contributor) | DSA visualization & algorithmic features |
+| **VoiceForge** | Contributor | Voice synthesis enhancements & bug fixes |
+| **TermUI** | Contributor | Terminal UI components & improvements |
+| **Story Spark AI** | Contributor | AI story generation features & UI |
+| **PDF Assistant RAG** | Contributor | RAG-based PDF tooling improvements |
+| **easemotion-css** | Contributor | CSS animation framework |
+| **truxify** | Contributor | Feature enhancements, fixes & documentation |
+
+## Program Badges & Milestones
+
+Click any badge to inspect full resolution.
+
+<ImageGallery label="Program badges and milestones" count={OPEN_SOURCE.badges.length}>
+  {OPEN_SOURCE.badges.map((badge) => (
+    <button
+      type="button"
+      class="mk-badge-card"
+      aria-haspopup="dialog"
+      data-lightbox-src={badge.image}
+      data-lightbox-caption={`${OPEN_SOURCE.program} — ${badge.name}`}
+    >
+      <img src={badge.image} alt="" loading="lazy" />
+      <div class="mk-badge-title">{badge.name}</div>
+      <div class="mk-badge-sub">GSSoC '26 Verified Milestone</div>
+    </button>
+  ))}
+</ImageGallery>

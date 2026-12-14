@@ -1,0 +1,36 @@
+---
+title: Tech Stack & Fundamentals
+description: All 16 verified languages, databases, frameworks, and tools alongside CS fundamentals and system mapping.
+---
+
+import SkillsShowcase from '../../../components/SkillsShowcase.astro';
+
+Expand a category to see how I use each tool, or [look them up by project](#technology-by-project).
+
+## Languages and tools
+
+<SkillsShowcase />
+
+## Computer Science Fundamentals
+
+| Discipline | Core Scope | Engineering Evidence |
+|---|---|---|
+| **Data Structures & Algorithms** | Trees, Graphs, Dynamic Programming, Complexity Analysis | `450+` problems solved across platforms · `1600+` peak LeetCode contest rating |
+| **Database Management (DBMS)** | Relational Schema Design, Normalization, Indexing, Query Optimization | MySQL 8.0 with Flyway migrations in CuratiX Vault; PostgreSQL in Memoize |
+| **Operating Systems & Linux** | Process Scheduling, Concurrency & Multithreading, Memory Management, CLI | Multi-process Python worker pools, Java concurrency leases, Red Hat Linux Fundamentals |
+| **Object-Oriented Programming (OOP)** | Modular Architecture, SPIs, Polymorphism, Clean Service Boundaries | Zero-dependency `trafficcontrol-core` library & modular Spring Boot starters |
+
+## Technology by project
+
+<div class="mk-tech-table">
+
+| System | Key Technologies Used | Specification |
+|---|---|---|
+| **TrafficControl** | `Java 21` · `Spring Boot 3.5` · `Redis (Lettuce)` · `Lua` · `Caffeine` · `Micrometer` | [Read Spec](../../projects/trafficcontrol/) |
+| **TRAJECT** | `Python 3.11+` · `FastAPI` · `Apache Parquet` · `MiniLM` · `HDBSCAN` · `WebSockets` · `React` · `TS` | [Read Spec](../../projects/traject/) |
+| **pdf-to-images-cli** | `Python 3.8+` · `PyMuPDF` · `Pillow` · `FastAPI` · `Uvicorn` · `Docker` · `Pytest` | [Read Spec](../../projects/pdf-to-images-cli/) |
+| **CuratiX Vault** | `Java 17` · `Spring Boot` · `MySQL 8` · `Flyway` · `Firebase Auth` · `AES-256-GCM` · `React` | [Read Spec](../../projects/curatix-vault/) |
+| **Memoize** | `Python 3.12` · `FastAPI` · `aiogram 3.x` · `Upstash Redis` · `PostgreSQL` · `SM-2` | [Read Spec](../../projects/memoize/) |
+| **Aegis** | `React Native` · `Expo SDK 54` · `TypeScript` · `Kotlin (SmsManager)` · `Whisper` · `Groq` | [Read Spec](../../projects/aegis/) |
+
+</div>

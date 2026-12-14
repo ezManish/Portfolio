@@ -1,0 +1,52 @@
+---
+title: CuratiX Vault
+description: Full-stack "One Board = One Project" hackathon workspace with Spring Boot, MySQL 8, Flyway, Firebase OIDC, AES-256-GCM vaulting, and React.
+---
+
+import { LinkButton } from '@astrojs/starlight/components';
+import ShotGallery from '../../../components/ShotGallery.astro';
+import ProjectSummary from '../../../components/ProjectSummary.astro';
+import { PROJECTS } from '../../../data/portfolio';
+
+export const project = PROJECTS.find((p) => p.slug === 'curatix-vault') ?? PROJECTS[0];
+
+<ProjectSummary project={project}>
+  A shared workspace for hackathon teams. Each project has its own board, access roles and encrypted vault, backed by Spring Boot, MySQL and Firebase authentication.
+  <Fragment slot="links">
+    <LinkButton href={project.links[0].url} target="_blank" rel="noopener noreferrer" variant="primary" icon="github">{project.links[0].label}</LinkButton>
+  </Fragment>
+</ProjectSummary>
+
+## Architecture Overview
+
+Every client request carries a Firebase OIDC ID token verified server-side via the `firebase-admin` SDK inside Spring Security. Board mutations pass through an **11-permission / 3-role (`OWNER`, `EDITOR`, `VIEWER`) RBAC matrix**, while schema evolution is deterministically versioned with Flyway over MySQL 8.
+
+```text
+React + Vite + Tailwind + Zustand + TanStack Query
+       │  Authorization: Bearer <Firebase OIDC ID Token>
+       ▼
+Spring Boot REST API + Spring Security
+       ├──▶ Firebase Admin SDK (JWT Verification)
+       ├──▶ Board RBAC Guard (OWNER / EDITOR / VIEWER · 11-cell matrix)
+       ├──▶ Hibernate / JPA + Flyway ──▶ MySQL 8.0
+       └──▶ Cloudinary SDK ────────────▶ Vault Asset Storage
+```
+
+## API Authentication
+
+To query a local instance, set `API_BASE_URL` to the Spring Boot server URL and `FIREBASE_ID_TOKEN` to a signed-in user’s ID token.
+
+```bash
+curl -X GET "$API_BASE_URL/api/boards" \
+  -H "Authorization: Bearer $FIREBASE_ID_TOKEN"
+```
+
+## Engineering Highlights
+
+- **Stateless Zero-Session Auth:** Server-side verification via Firebase Admin SDK on every protected route.
+- **Granular RBAC:** Enforces `OWNER`, `EDITOR`, and `VIEWER` capabilities cleanly across board metadata, secret vaults, and invite controls.
+- **Team & Competition Workflows:** Cross-board reusable member cards, UUID invite tokens, one-click registration CSV exports, and AES-GCM encrypted asset storage.
+
+## Interface Captures
+
+<ShotGallery title={project.shortTitle} shots={project.screenshots} />

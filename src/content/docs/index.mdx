@@ -1,0 +1,137 @@
+---
+title: Backend Systems
+description: Backend Systems Engineer & CS Undergraduate at Galgotias University working with Java, Spring Boot, Python, FastAPI, C++, and SQL.
+template: splash
+hero:
+  tagline: I’m a computer science student building backend systems, data pipelines, and developer tools with Java and Python.
+---
+
+import { LinkCard, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
+import FeaturesGrid from '../../components/FeaturesGrid.astro';
+import { docHref } from '../../utils/links';
+
+## Projects & experience
+
+<FeaturesGrid />
+
+## Code examples
+
+<div class="tc-levelup not-content">
+  <div class="tc-levelup-code">
+    <Tabs syncKey="landing-example">
+      <TabItem label="TrafficControl">
+        ```java
+        @GetMapping("/search")
+        @RateLimit(
+            key = RateLimitKey.API_KEY,
+            apiKeyHeader = "X-API-Key",
+            rules = {
+              @Limit(id = "burst", requests = 5, window = "1s",
+                     algorithm = Algorithm.GCRA),
+              @Limit(id = "sustained", requests = 100, window = "1m",
+                     algorithm = Algorithm.SLIDING_WINDOW_COUNTER)
+            })
+        public Map<String, String> search() {
+          return Map.of("status", "ok");
+        }
+        ```
+
+        <div class="tc-levelup-copy">
+          <h3>Rate limits per API key</h3>
+          <p>TrafficControl checks each search request against two limits for the same API key. A short burst can use up to five requests in one second.</p>
+          <p>A second rule caps sustained traffic at 100 requests per minute. Both rules must pass before the controller runs.</p>
+          <a href={docHref('projects/trafficcontrol/#interactive-atomic-lua-simulation')} class="tc-text-link">Try the simulator</a>
+        </div>
+      </TabItem>
+      <TabItem label="TRAJECT">
+        ```bash
+        # Normalize multi-platform raw JSONL into Snappy Parquet storage
+        python -m app.storage.parquet \
+          --input ../data/raw/telegram \
+          --output ../data/processed/telegram/telegram_messages.parquet --overwrite
+
+        # Run deterministic 4A-4H ML pipeline & serve 11 /api/v1 routers
+        python -m app.ml.pipeline.orchestrator \
+          --parquet ../data/processed/telegram/telegram_messages.parquet \
+          --output ../data/processed/telegram/telegram-analytics-artifact.json --overwrite
+        uvicorn app.main:app --host 127.0.0.1 --port 8000
+        ```
+
+        <div class="tc-levelup-copy">
+          <h3>From posts to narratives</h3>
+          <p>TRAJECT converts raw Telegram messages into a common format and saves them as compressed Parquet files.</p>
+          <p>The pipeline uses MiniLM to represent each post as a vector, then HDBSCAN groups related posts. FastAPI serves the results.</p>
+          <a href={docHref('projects/traject/#pipeline--serving-workflow')} class="tc-text-link">Follow the pipeline</a>
+        </div>
+      </TabItem>
+      <TabItem label="pdf-to-images">
+        ```bash
+        # Install from PyPI and rasterize 113 pages across 8 parallel workers
+        pip install pdf-to-images-cli
+        pdf-to-image document.pdf --workers 8 --format webp --dpi 200 --progress
+
+        # Or invoke the Dockerized FastAPI REST microservice (/convert -> ZIP)
+        curl -X POST "http://localhost:8000/convert" \
+          -F "file=@sample.pdf" -F "workers=4" -o pages.zip
+        ```
+
+        <div class="tc-levelup-copy">
+          <h3>Convert pages in parallel</h3>
+          <p>The CLI splits the PDF into page ranges. Eight workers render those pages as WebP images at 200 DPI.</p>
+          <p>The API uses the same conversion engine. Uploading a PDF to the conversion endpoint returns the images in a ZIP file.</p>
+          <a href={docHref('projects/pdf-to-images-cli/#worker-benchmarks')} class="tc-text-link">Compare worker speeds</a>
+        </div>
+      </TabItem>
+      <TabItem label="CuratiX">
+        ```yaml
+        spring:
+          datasource:
+            url: jdbc:mysql://${DB_HOST}:3306/curatix_vault
+          flyway:
+            enabled: true
+            locations: classpath:db/migration
+        curatix:
+          security:
+            rbac-roles: [OWNER, EDITOR, VIEWER]
+            vault-cipher: AES-256-GCM
+        ```
+
+        <div class="tc-levelup-copy">
+          <h3>Configure a project vault</h3>
+          <p>CuratiX Vault reads its MySQL host from the environment. Flyway applies the migrations that define the database schema.</p>
+          <p>Each board assigns permissions by role. The vault uses AES-GCM to encrypt the credentials that team members share.</p>
+          <a href={docHref('projects/curatix-vault/#architecture-overview')} class="tc-text-link">See the vault architecture</a>
+        </div>
+      </TabItem>
+      <TabItem label="Memoize">
+        ```python
+        # Tiered L1 (in-memory) -> L2 (Upstash Redis) lookup before SM-2 & LLM routing
+        cached = await problem_cache.get_or_fetch(
+            slug="lru-cache",
+            l1_ttl=300,
+            l2_ttl=86400,
+            fallback=fetch_leetcode_problem,
+        )
+        review_schedule = sm2.next_interval(quality=4, prev_ease=2.5, reps=3)
+        ```
+
+        <div class="tc-levelup-copy">
+          <h3>Cache problems and plan reviews</h3>
+          <p>Memoize checks local memory first, then Redis. If neither has the problem, the bot fetches it and caches the result.</p>
+          <p>After a practice session, the SM-2 algorithm uses the review score and previous interval to schedule the next review.</p>
+          <a href={docHref('projects/memoize/#runtime-lookup-flow')} class="tc-text-link">Trace a problem lookup</a>
+        </div>
+      </TabItem>
+    </Tabs>
+  </div>
+</div>
+
+## Documentation
+
+<div class="tc-docs-grid">
+<CardGrid>
+  <LinkCard title="Overview & bio" description="My background, engineering interests, and contact details." href={docHref('getting-started/overview/')} />
+  <LinkCard title="Compare projects" description="Compare the stack and results of all six projects." href={docHref('projects/overview/')} />
+  <LinkCard title="Education & credentials" description="University record, competitions, and certifications." href={docHref('record/credentials/')} />
+</CardGrid>
+</div>

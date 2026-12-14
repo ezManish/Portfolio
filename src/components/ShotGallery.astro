@@ -1,0 +1,32 @@
+---
+import ImageGallery from './ImageGallery.astro';
+
+interface Shot {
+  src: string;
+  caption: string;
+}
+
+interface Props {
+  title: string;
+  shots: Shot[];
+}
+
+const { title, shots } = Astro.props;
+---
+
+<ImageGallery label={`${title} screenshots`} count={shots.length} type="shots">
+  {shots.map((shot) => (
+    <button
+      type="button"
+      class="shot-card"
+      aria-haspopup="dialog"
+      data-lightbox-src={shot.src}
+      data-lightbox-caption={`${title} — ${shot.caption}`}
+    >
+      <div class="shot-media">
+        <img src={shot.src} alt="" loading="lazy" />
+      </div>
+      <div class="shot-caption">{shot.caption}</div>
+    </button>
+  ))}
+</ImageGallery>

@@ -1,0 +1,23 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import config from 'virtual:starlight/user-config';
+---
+
+{config.social?.map(({ label, href, icon }) => {
+  const external = /^https?:\/\//i.test(href);
+  return (
+    <a href={href} target={external ? '_blank' : undefined} rel={external ? 'me noopener noreferrer' : 'me'} class="sl-flex">
+      <span class="sr-only">{label}{external && ' (opens in a new tab)'}</span>
+      <Icon name={icon} />
+    </a>
+  );
+})}
+
+<style>
+  a {
+    color: var(--sl-color-text-accent);
+    padding: 0.5em;
+    margin: -0.5em;
+  }
+  a:hover { color: var(--sl-color-white); }
+</style>

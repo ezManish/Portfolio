@@ -1,0 +1,54 @@
+---
+title: Memoize
+description: Asynchronous Telegram LeetCode companion (@MemoizeLC_bot) with two-tier L1/L2 Redis caching, multi-provider LLM fallback, and SM-2 spaced repetition.
+---
+
+import { LinkButton } from '@astrojs/starlight/components';
+import ShotGallery from '../../../components/ShotGallery.astro';
+import ProjectSummary from '../../../components/ProjectSummary.astro';
+import { PROJECTS } from '../../../data/portfolio';
+
+export const project = PROJECTS.find((p) => p.slug === 'memoize') ?? PROJECTS[0];
+
+<ProjectSummary project={project}>
+  A Telegram bot for LeetCode practice. It offers progressive hints and schedules reviews with SuperMemo SM-2. FastAPI and aiogram handle requests, with Redis and PostgreSQL for storage.
+  <Fragment slot="links">
+    <LinkButton href="https://t.me/MemoizeLC_bot?start" target="_blank" rel="noopener noreferrer" variant="primary">Open Telegram bot</LinkButton>
+    <LinkButton href="https://github.com/Charicific/memoize-tgbot" target="_blank" rel="noopener noreferrer" variant="secondary" icon="github">GitHub</LinkButton>
+  </Fragment>
+</ProjectSummary>
+
+## Caching & AI Failover Architecture
+
+To keep interactive bot commands sub-millisecond under burst load without exhausting PostgreSQL or external APIs, problem metadata hits a local `cachetools` `TTLCache` (`L1`, `~0.001ms`) first, falls back to Upstash Redis (`L2`, with negative caching for unknown slugs), and uses a multi-provider failover chain (`Groq -> NVIDIA Build -> OpenRouter`) for structured progressive hints.
+
+```text
+Telegram Users (@MemoizeLC_bot) ──▶ Local telegram-bot-api Binary (Docker)
+                                          │
+                                          ▼
+                             aiogram 3 + FastAPI Backend
+                 ┌────────────────────────┼────────────────────────┐
+                 ▼                        ▼                        ▼
+        Hybrid L1 / L2 Cache      Multi-Provider AI         PostgreSQL + Cron
+     (TTLCache + Upstash Redis)  (Groq -> NVIDIA -> OR)   (SM-2 Spaced Repetition)
+```
+
+## Runtime Lookup Flow
+
+```text
+Request (@MemoizeLC_bot)
+  ├─ 1. Check L1 (cachetools TTLCache) ──▶ ~0.001ms hit
+  ├─ 2. Check L2 (Upstash Redis + negative cache)
+  ├─ 3. Query PostgreSQL / LeetCode problem metadata
+  └─ 4. Route Hint Request: Groq ──(failover)──▶ NVIDIA Build ──▶ OpenRouter
+```
+
+## Engineering Highlights
+
+- **Co-Authored Core Infra:** Designed hybrid L1/L2 caching (`TTLCache` + Upstash Redis), multi-provider LLM circuit routing, and containerized deployment packaging `aiogram 3`, FastAPI, and a local `telegram-bot-api` binary.
+- **Spaced Repetition Engine:** SuperMemo **SM-2** adaptive ease/interval scheduler backed by PostgreSQL with automated cron recovery alongside daily challenges, 1v1 duels, and leaderboards.
+- **Pedagogical AI Coaching:** Delivers progressive conceptual, algorithmic strategy, and pseudocode hints rather than spoiling complete solutions upfront.
+
+## Interface Captures
+
+<ShotGallery title={project.shortTitle} shots={project.screenshots} />
