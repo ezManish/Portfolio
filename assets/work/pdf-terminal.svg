@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1500" viewBox="0 0 1440 900" font-family="Arial, Helvetica, sans-serif"><title>pdf-to-images-cli 1.0.3 — PowerShell</title>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#10151e" stroke="none"/>
+<rect x="0" y="0" width="1440" height="66" rx="0" fill="#232c39" stroke="none"/>
+<rect x="38" y="18" width="34" height="31" rx="6" fill="#2463d7" stroke="none"/>
+<text x="43" y="39" font-size="18" fill="#fff" font-weight="400" font-family="Consolas, monospace">>_</text>
+<text x="88" y="42" font-size="23" fill="#fff" font-weight="700">Windows PowerShell</text>
+<text x="355" y="42" font-size="22" fill="#a3b4cc" font-weight="400">uvicorn api:app</text>
+<text x="1250" y="41" font-size="23" fill="#a3b4cc" font-weight="400" font-family="Consolas, monospace">−   □   ×</text>
+<text x="44" y="110" font-size="22" fill="#a3b4cc" font-weight="400" font-family="Consolas, monospace">(.venv) PS C:\_Hub\Projects\pdf-to-images-cli> pdf-to-image --version</text>
+<text x="44" y="146" font-size="22" fill="#70ebbc" font-weight="400" font-family="Consolas, monospace">pdf-to-images-cli 1.0.3</text>
+<text x="44" y="209" font-size="22" fill="#70ebbc" font-weight="400" font-family="Consolas, monospace">PS</text>
+<text x="90" y="209" font-size="24" fill="#ffdb84" font-weight="400" font-family="Consolas, monospace">pdf-to-image Participation_Certificates.pdf --workers 8 --dpi 200 --progress</text>
+<text x="44" y="251" font-size="22" fill="#e6edf7" font-weight="400" font-family="Consolas, monospace">Processing page 113/113...</text>
+<rect x="420" y="236" width="970" height="10" rx="5" fill="#70ebbc" stroke="none"/>
+<text x="44" y="293" font-size="22" fill="#70ebbc" font-weight="400" font-family="Consolas, monospace">Wrote 113 image(s) in 5.70s (19.8 pages/sec):</text>
+<text x="90" y="329" font-size="20" fill="#a3b4cc" font-weight="400" font-family="Consolas, monospace">output\Participation_Certificates\Participation_Certificates_p001.png</text>
+<text x="90" y="358" font-size="20" fill="#a3b4cc" font-weight="400" font-family="Consolas, monospace">output\Participation_Certificates\Participation_Certificates_p002.png</text>
+<text x="90" y="387" font-size="20" fill="#a3b4cc" font-weight="400" font-family="Consolas, monospace">output\Participation_Certificates\Participation_Certificates_p003.png</text>
+<text x="90" y="416" font-size="20" fill="#a3b4cc" font-weight="400" font-family="Consolas, monospace">output\Participation_Certificates\Participation_Certificates_p004.png</text>
+<text x="90" y="445" font-size="20" fill="#a3b4cc" font-weight="400" font-family="Consolas, monospace">... (109 more files)</text>
+<text x="44" y="505" font-size="22" fill="#70ebbc" font-weight="400" font-family="Consolas, monospace">PS</text>
+<text x="90" y="505" font-size="24" fill="#ffdb84" font-weight="400" font-family="Consolas, monospace">pdf-to-image architecture_report.pdf --pages "1-3" --format webp --combine</text>
+<text x="44" y="545" font-size="22" fill="#70ebbc" font-weight="400" font-family="Consolas, monospace">Wrote combined image in 1.56s: output\architecture_report\architecture_report_combined.webp</text>
+<text x="44" y="607" font-size="22" fill="#70ebbc" font-weight="400" font-family="Consolas, monospace">PS</text>
+<text x="90" y="607" font-size="24" fill="#ffdb84" font-weight="400" font-family="Consolas, monospace">pdf-to-image --help</text>
+<text x="44" y="644" font-size="22" fill="#e6edf7" font-weight="400" font-family="Consolas, monospace">Convert PDF pages to high-resolution images (PNG, JPG, WEBP, TIFF, BMP, ...).</text>
+<text x="44" y="692" font-size="21" fill="#91c6ff" font-weight="400" font-family="Consolas, monospace">pdf</text>
+<text x="455" y="692" font-size="21" fill="#e6edf7" font-weight="400" font-family="Consolas, monospace">Path to input PDF file (e.g. document.pdf)</text>
+<text x="44" y="726" font-size="21" fill="#91c6ff" font-weight="400" font-family="Consolas, monospace">-f, --format FORMAT</text>
+<text x="455" y="726" font-size="21" fill="#e6edf7" font-weight="400" font-family="Consolas, monospace">png, jpg, webp, tiff, bmp, ppm, pgm. Default: png</text>
+<text x="44" y="760" font-size="21" fill="#91c6ff" font-weight="400" font-family="Consolas, monospace">-d, --dpi DPI</text>
+<text x="455" y="760" font-size="21" fill="#e6edf7" font-weight="400" font-family="Consolas, monospace">72=draft, 150=web, 200=default, 300=OCR/print</text>
+<text x="44" y="794" font-size="21" fill="#91c6ff" font-weight="400" font-family="Consolas, monospace">-o, --output-dir OUTPUT_DIR</text>
+<text x="455" y="794" font-size="21" fill="#e6edf7" font-weight="400" font-family="Consolas, monospace">Output directory path. Defaults to output/&lt;pdf_name>/</text>
+<text x="44" y="828" font-size="21" fill="#91c6ff" font-weight="400" font-family="Consolas, monospace">-p, --pages PAGES</text>
+<text x="455" y="828" font-size="21" fill="#e6edf7" font-weight="400" font-family="Consolas, monospace">1-indexed page selection (e.g. "1", "1,3,5", "1-5,8")</text>
+<text x="44" y="862" font-size="21" fill="#91c6ff" font-weight="400" font-family="Consolas, monospace">-c, --combine</text>
+<text x="455" y="862" font-size="21" fill="#e6edf7" font-weight="400" font-family="Consolas, monospace">Stitch all rendered pages vertically into a single image</text>
+</svg>

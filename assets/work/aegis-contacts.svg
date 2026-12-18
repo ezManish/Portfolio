@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="2400" viewBox="0 0 540 1200" font-family="Roboto, Arial, sans-serif">
+<title>Aegis — Emergency contacts</title>
+<rect x="0" y="0" width="540" height="1200" rx="0" fill="#0e1729" stroke="none"/>
+<text x="34" y="39" font-size="20" fill="#f7faff" font-weight="700" text-anchor="start">5:14</text>
+<text x="373" y="39" font-size="17" fill="#f7faff" font-weight="700" text-anchor="middle">5G+</text>
+<path d="M401 38l17-17v17Z" stroke="#f7faff" stroke-width="1" fill="#f7faff" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="429" y="21" width="13" height="18" rx="2" fill="#f7faff" stroke="none"/>
+<rect x="432" y="18" width="7" height="3" rx="1" fill="#f7faff" stroke="none"/>
+<text x="473" y="39" font-size="18" fill="#f7faff" font-weight="400" text-anchor="middle">70%</text>
+<rect x="22" y="74" width="496" height="522" rx="26" fill="#1d2a40" stroke="#34445d"/>
+<path d="M40 78q-16 5-16 24v466q0 19 16 24" stroke="#16c29c" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="48" y="98" width="50" height="50" rx="14" fill="#283951" stroke="none"/>
+<g transform="translate(58 107) scale(1.28)"><path d="M6 3H3c0 10 8 18 18 18v-5l-5-2-2 2-6-6 2-2-2-5Z" stroke="#16c29c" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="114" y="118" font-size="26" fill="#f7faff" font-weight="700" text-anchor="start">Emergency Contacts</text>
+<text x="114" y="146" font-size="19" fill="#b4c2d5" font-weight="400" text-anchor="start">0 contacts configured</text>
+<circle cx="284" cy="208" r="16" fill="#4a8ddd"/>
+<path d="M258 250q0-24 26-24t26 24Z" stroke="#0e1729" stroke-width="2" fill="#4a8ddd" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="256" cy="206" r="18" fill="#65acff"/>
+<path d="M224 252q0-27 32-27t32 27Z" stroke="#1d2a40" stroke-width="3" fill="#65acff" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="270" y="292" font-size="26" fill="#f7faff" font-weight="700" text-anchor="middle">No Contacts</text>
+<text x="270" y="322" font-size="19" fill="#b4c2d5" font-weight="400" text-anchor="middle">Add emergency contacts to receive SOS alerts</text>
+<rect x="45" y="352" width="450" height="219" rx="21" fill="#0e1729" stroke="#34445d"/>
+<text x="64" y="393" font-size="22" fill="#f7faff" font-weight="700" text-anchor="start">Add New Contact</text>
+<rect x="64" y="412" width="200" height="56" rx="13" fill="#1d2a40" stroke="#34445d"/>
+<text x="80" y="447" font-size="20" fill="#b4c2d5" font-weight="400" text-anchor="start">Full Name</text>
+<rect x="276" y="412" width="200" height="56" rx="13" fill="#1d2a40" stroke="#34445d"/>
+<text x="292" y="447" font-size="20" fill="#b4c2d5" font-weight="400" text-anchor="start">Phone Number</text>
+<rect x="64" y="486" width="412" height="62" rx="14" fill="#0cbe91" stroke="none"/>
+<text x="270" y="525" font-size="23" fill="#05281e" font-weight="700" text-anchor="middle">Add Contact</text>
+<circle cx="270" cy="733" r="117" fill="#401f30"/>
+<circle cx="270" cy="733" r="109" fill="#e83e46"/>
+<g transform="translate(252 649) scale(1.5)"><path d="M5 17v-5a7 7 0 0 1 14 0v5M3 18h18v3H3ZM12 1v1M2 4l2 2M22 4l-2 2" stroke="#f7faff" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="270" y="721" font-size="25" fill="#f7faff" font-weight="700" text-anchor="middle">EMERGENCY</text>
+<text x="270" y="761" font-size="38" fill="#f7faff" font-weight="700" text-anchor="middle">SOS</text>
+<text x="270" y="793" font-size="16" fill="#f7faff" font-weight="600" text-anchor="middle">Tap or shake to trigger</text>
+<text x="270" y="883" font-size="19" fill="#b4c2d5" font-weight="400" text-anchor="middle">System ready - Motion and voice detection active</text>
+<rect x="22" y="911" width="242" height="60" rx="16" fill="#304058" stroke="#34445d"/>
+<g transform="translate(43 928) scale(1)"><path d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18v4" stroke="#65acff" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="161" y="949" font-size="20" fill="#f7faff" font-weight="600" text-anchor="middle">Test Voice SOS</text>
+<rect x="276" y="911" width="242" height="60" rx="16" fill="#304058" stroke="#34445d"/>
+<g transform="translate(297 928) scale(1)"><path d="M9 18V5l12-3v14M9 18a3 3 0 1 1-3-3h3M21 16a3 3 0 1 1-3-3h3" stroke="#65acff" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="415" y="949" font-size="20" fill="#f7faff" font-weight="600" text-anchor="middle">Set Alarm Tone</text>
+<rect x="22" y="988" width="496" height="60" rx="16" fill="#1d2a40" stroke="#34445d"/>
+<g transform="translate(149 1005) scale(1)"><path d="M12 2 3 6v6q0 7 9 11 9-4 9-11V6ZM8 12l3 3 5-6" stroke="#65acff" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="289" y="1026" font-size="20" fill="#f7faff" font-weight="600" text-anchor="middle">Manage Safe Words</text>
+<rect x="0" y="1064" width="540" height="72" rx="0" fill="#10141d" stroke="none"/>
+<g transform="translate(121 1074) scale(1.17)"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9" stroke="#f7faff" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(391 1074) scale(1.17)"><path d="M8 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M4 21q0-8 8-8t8 8" stroke="#b4c2d5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="135" y="1124" font-size="17" fill="#f7faff" font-weight="700" text-anchor="middle">Home</text>
+<text x="405" y="1124" font-size="17" fill="#b4c2d5" font-weight="400" text-anchor="middle">Profile</text>
+<rect x="0" y="1136" width="540" height="64" rx="0" fill="#0a0e15" stroke="none"/>
+<path d="M132 1159l-10 9 10 9M260 1168a10 10 0 1 0 20 0 10 10 0 1 0-20 0M402 1159h18v18h-18Z" stroke="#adb6c4" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

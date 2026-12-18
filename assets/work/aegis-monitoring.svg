@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="2400" viewBox="0 0 540 1200" font-family="Roboto, Arial, sans-serif">
+<title>Aegis — Monitoring</title>
+<rect x="0" y="0" width="540" height="1200" rx="0" fill="#0e1729" stroke="none"/>
+<text x="34" y="39" font-size="20" fill="#f7faff" font-weight="700" text-anchor="start">5:14</text>
+<rect x="437" y="13" width="70" height="33" rx="17" fill="#41df99" stroke="none"/>
+<g transform="translate(460 17) scale(1)"><path d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18v4" stroke="#0e1729" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="270" y="103" font-size="40" fill="#f7faff" font-weight="700" text-anchor="middle">Aegis</text>
+<text x="270" y="139" font-size="21" fill="#b4c2d5" font-weight="400" text-anchor="middle">Smart emergency detection with motion, voice,</text>
+<text x="270" y="167" font-size="21" fill="#b4c2d5" font-weight="400" text-anchor="middle">and live location tracking</text>
+<rect x="22" y="195" width="496" height="329" rx="26" fill="#1d2a40" stroke="#34445d"/>
+<path d="M40 199q-16 5-16 24v273q0 19 16 24" stroke="#65acff" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="48" y="219" width="50" height="50" rx="14" fill="#283951" stroke="none"/>
+<g transform="translate(58 228) scale(1.28)"><path d="M1 12h5l4-9 4 18 4-9h5" stroke="#65acff" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="114" y="239" font-size="26" fill="#f7faff" font-weight="700" text-anchor="start">Motion Detection</text>
+<text x="114" y="267" font-size="19" fill="#b4c2d5" font-weight="400" text-anchor="start">Live accelerometer monitoring</text>
+<text x="270" y="360" font-size="65" fill="#ff912f" font-weight="700" text-anchor="middle">1.18</text>
+<text x="270" y="391" font-size="22" fill="#b4c2d5" font-weight="400" text-anchor="middle">g-force</text>
+<text x="270" y="431" font-size="19" fill="#f7faff" font-weight="400" text-anchor="middle">Threshold: 5.0 g</text>
+<rect x="48" y="447" width="444" height="9" rx="5" fill="#3b4b60" stroke="none"/>
+<rect x="48" y="447" width="105" height="9" rx="5" fill="#41df99" stroke="none"/>
+<circle cx="92" cy="490" r="6" fill="#41df99"/>
+<text x="108" y="497" font-size="19" fill="#f7faff" font-weight="400" text-anchor="start">Monitoring</text>
+<circle cx="298" cy="490" r="6" fill="#91a2b9"/>
+<text x="314" y="497" font-size="19" fill="#f7faff" font-weight="400" text-anchor="start">Tracking Ready</text>
+<rect x="22" y="544" width="496" height="499" rx="26" fill="#1d2a40" stroke="#34445d"/>
+<path d="M40 548q-16 5-16 24v443q0 19 16 24" stroke="#41df99" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="48" y="568" width="50" height="50" rx="14" fill="#283951" stroke="none"/>
+<g transform="translate(58 577) scale(1.28)"><path d="M12 2 3 6v6q0 7 9 11 9-4 9-11V6ZM8 12l3 3 5-6" stroke="#41df99" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="114" y="588" font-size="26" fill="#f7faff" font-weight="700" text-anchor="start">Safety Controls</text>
+<text x="114" y="616" font-size="19" fill="#b4c2d5" font-weight="400" text-anchor="start">Pause or manage automated triggers</text>
+<rect x="48" y="642" width="444" height="54" rx="14" fill="#173c39" stroke="#299b75"/>
+<circle cx="73" cy="669" r="6" fill="#41df99"/>
+<text x="92" y="677" font-size="22" fill="#41df99" font-weight="700" text-anchor="start">Auto-SOS Active</text>
+<text x="48" y="733" font-size="17" fill="#b4c2d5" font-weight="700" text-anchor="start">PAUSE AUTO-SOS FOR:</text>
+<rect x="48" y="750" width="102" height="50" rx="13" fill="#304058" stroke="#42536c"/>
+<text x="99" y="782" font-size="19" fill="#f7faff" font-weight="600" text-anchor="middle">15 min</text>
+<rect x="162" y="750" width="102" height="50" rx="13" fill="#304058" stroke="#42536c"/>
+<text x="213" y="782" font-size="19" fill="#f7faff" font-weight="600" text-anchor="middle">30 min</text>
+<rect x="276" y="750" width="102" height="50" rx="13" fill="#304058" stroke="#42536c"/>
+<text x="327" y="782" font-size="19" fill="#f7faff" font-weight="600" text-anchor="middle">1 hour</text>
+<rect x="390" y="750" width="102" height="50" rx="13" fill="#1e3859" stroke="#65acff"/>
+<text x="441" y="782" font-size="19" fill="#65acff" font-weight="600" text-anchor="middle">Custom</text>
+<path d="M48 823H492" stroke="#34445d" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="48" y="860" font-size="17" fill="#b4c2d5" font-weight="700" text-anchor="start">PRE-SOS ALARM DURATION:</text>
+<rect x="48" y="877" width="102" height="50" rx="13" fill="#304058" stroke="#42536c"/>
+<text x="99" y="909" font-size="19" fill="#f7faff" font-weight="600" text-anchor="middle">5s</text>
+<rect x="162" y="877" width="102" height="50" rx="13" fill="#462937" stroke="#ff6467"/>
+<text x="213" y="909" font-size="19" fill="#ff6467" font-weight="600" text-anchor="middle">8s</text>
+<rect x="276" y="877" width="102" height="50" rx="13" fill="#304058" stroke="#42536c"/>
+<text x="327" y="909" font-size="19" fill="#f7faff" font-weight="600" text-anchor="middle">15s</text>
+<rect x="390" y="877" width="102" height="50" rx="13" fill="#304058" stroke="#42536c"/>
+<text x="441" y="909" font-size="19" fill="#f7faff" font-weight="600" text-anchor="middle">30s</text>
+<rect x="48" y="946" width="444" height="76" rx="16" fill="#0e1729" stroke="#34445d"/>
+<rect x="57" y="955" width="60" height="58" rx="12" fill="#1d2a40" stroke="none"/>
+<text x="87" y="994" font-size="32" fill="#f7faff" font-weight="700" text-anchor="middle">−</text>
+<rect x="423" y="955" width="60" height="58" rx="12" fill="#1d2a40" stroke="none"/>
+<text x="453" y="994" font-size="32" fill="#f7faff" font-weight="700" text-anchor="middle">+</text>
+<text x="270" y="997" font-size="38" fill="#ff6467" font-weight="700" text-anchor="middle">8</text>
+<rect x="0" y="1064" width="540" height="72" rx="0" fill="#10141d" stroke="none"/>
+<g transform="translate(121 1074) scale(1.17)"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9" stroke="#f7faff" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(391 1074) scale(1.17)"><path d="M8 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M4 21q0-8 8-8t8 8" stroke="#b4c2d5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="135" y="1124" font-size="17" fill="#f7faff" font-weight="700" text-anchor="middle">Home</text>
+<text x="405" y="1124" font-size="17" fill="#b4c2d5" font-weight="400" text-anchor="middle">Profile</text>
+<rect x="0" y="1136" width="540" height="64" rx="0" fill="#0a0e15" stroke="none"/>
+<path d="M132 1159l-10 9 10 9M260 1168a10 10 0 1 0 20 0 10 10 0 1 0-20 0M402 1159h18v18h-18Z" stroke="#adb6c4" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

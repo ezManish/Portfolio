@@ -1,0 +1,148 @@
+#contact {
+  --hold: clamp(120px, 24svh, 280px);
+  min-height: calc(100dvh - var(--header-h) + var(--hold));
+  background: var(--ink);
+}
+#contact.short-screen { --hold: 0px }
+.contact-frame {
+  position: sticky;
+  top: var(--header-h);
+  overflow: clip;
+  background: var(--paper);
+}
+.contact-scene {
+  position: relative;
+  height: max(310px, 100dvh - var(--header-h));
+  font: 400 clamp(12px, .87vw, 18px)/1.2 "Courier New", monospace;
+  letter-spacing: -.045em;
+  container-type: size;
+}
+.contact-scene pre {
+  position: absolute;
+  margin: 0;
+  pointer-events: none;
+  letter-spacing: 0;
+  font-family: "Courier New", monospace;
+}
+.ascii-hills {
+  inset: 49% 0 0;
+  font-size: clamp(9px, .85vw, 18px);
+  line-height: 1.42;
+  font-weight: bold;
+  translate: 0 var(--hill-offset, 0px);
+}
+.ascii-hello {
+  position: absolute;
+  left: 50%;
+  top: 36%;
+  translate: -50% -50%;
+  width: min(24vw, 39cqh);
+  fill: var(--ink);
+}
+.mascot {
+  position: absolute;
+  height: min(98%, 61vw);
+  aspect-ratio: 728 / 1080;
+  bottom: 2%;
+  background: url('../../assets/contact-duo.webp') no-repeat left center / 200% 100%;
+}
+.cat-dj { left: -3%; rotate: -3deg }
+.vr-bunny { right: -3%; background-position: right center }
+.mascot span {
+  position: absolute;
+  text-align: center;
+  left: 50%;
+  translate: -50% 0;
+  top: 12%;
+}
+.cat-dj span { rotate: 3deg }
+.vr-bunny span { top: 16% }
+#compose {
+  position: absolute;
+  bottom: 7%;
+  left: 21%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .8em 1em;
+  width: clamp(315px, 26vw, 560px);
+  background: #dadada;
+  padding: 1.35em 1.5em;
+  border: 1px solid;
+  border-color: #fff #777 #777 #fff;
+  box-shadow: -2px 3px 3px #0005;
+}
+.compose-title {
+  grid-column: 1 / -1;
+  font: 500 clamp(26px, 2vw, 45px)/1.05 Georgia, serif;
+  letter-spacing: -.065em;
+  color: #474747;
+  text-shadow: 1px 1px 0 #fff;
+}
+#compose :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+  padding: .45em 0;
+  border: 0;
+  border-bottom: 1px solid;
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--ink);
+}
+#compose :is(input, textarea)::placeholder { color: #555 }
+#compose textarea { grid-column: 1 / -1; resize: none }
+#compose button {
+  padding: .45em;
+  background: #d1e7f1;
+  border: 1px solid;
+  border-color: white #888 #888 white;
+  box-shadow: -1px 2px 3px #0006;
+  text-transform: uppercase;
+  font: 500 1em/1.1 Arial, sans-serif;
+  letter-spacing: .16em;
+}
+#compose button:hover { background: #e2f6fc }
+#compose button:active { box-shadow: inset 1px 2px 3px #0005 }
+#compose button:disabled { cursor: progress; opacity: .7 }
+#compose [role=status] { grid-column: 1 / -1; overflow-wrap: anywhere }
+#compose [role=status]:empty { display: none }
+@media (max-height: 550px) and (min-aspect-ratio: 6/5) {
+  #compose { left: 50%; translate: -50% 0; bottom: 4%; width: min(44%, 320px); padding: .9em; gap: .5em }
+  .ascii-hello { top: 22% }
+  .mascot span { display: none }
+}
+@media (max-aspect-ratio: 6/5), (max-width: 700px) and (orientation: portrait) {
+  .contact-scene { height: max(460px, 100dvh - var(--header-h)) }
+  .mascot { height: min(55%, 88vw, 84% - 205px); bottom: auto; top: 16% }
+  .cat-dj { left: -6% }
+  .vr-bunny { right: -6% }
+  .mascot span { display: none }
+  .ascii-hello { top: 8%; width: min(48vw, 24cqh) }
+  .ascii-hills { top: 38% }
+  #compose { left: 50%; translate: -50% 0; bottom: 3%; width: min(90%, 420px); padding: 1em; gap: .55em 1em }
+  #compose :is(input, textarea) { font-size: 16px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contact-frame { opacity: var(--work-exit, 0) }
+  .contact-scene > * {
+    transition: transform 1.15s var(--ease), opacity .75s;
+    transition-delay: calc(var(--nav-fade) + .18s + var(--stagger, 0s));
+  }
+  .cat-dj { --stagger: .12s }
+  .vr-bunny { --stagger: .22s }
+  .ascii-hello { --stagger: .36s }
+  #compose { --stagger: .52s }
+  #contact:not(.arrived) .contact-scene > * {
+    opacity: 0;
+    transform: translateY(48px);
+    transition-duration: var(--nav-fade);
+    transition-delay: 0s;
+    pointer-events: none;
+  }
+  #contact:not(.arrived) .mascot { transform: translateY(18%) }
+  :root.restoring #contact * { transition: none !important }
+}
+@media (prefers-reduced-motion: reduce) {
+  #contact { --hold: 0px }
+  .contact-frame { position: relative; top: auto }
+}

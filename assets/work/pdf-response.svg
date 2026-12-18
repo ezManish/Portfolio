@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1500" viewBox="0 0 1440 900" font-family="Arial, Helvetica, sans-serif"><title>POST /convert/json — 400 Bad Request</title>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#f6f9fc" stroke="none"/>
+<text x="44" y="73" font-size="42" fill="#18263b" font-weight="700">Responses</text>
+<rect x="308" y="42" width="85" height="36" rx="9" fill="#00775c" stroke="none"/>
+<text x="322" y="67" font-size="19" fill="#fff" font-weight="700">POST</text>
+<text x="415" y="69" font-size="25" fill="#18263b" font-weight="400" font-family="Consolas, monospace">/convert/json</text>
+<text x="44" y="140" font-size="26" fill="#18263b" font-weight="700">Curl</text>
+<text x="750" y="140" font-size="26" fill="#18263b" font-weight="700">Server response</text>
+<rect x="44" y="165" width="674" height="512" rx="12" fill="#152032" stroke="none"/>
+<rect x="750" y="165" width="645" height="512" rx="12" fill="#fff" stroke="#d5dfe8"/>
+<text x="65" y="209" font-size="17" fill="#fff" font-weight="400" font-family="Consolas, monospace">curl -X 'POST' \</text>
+<text x="82" y="245" font-size="17" fill="#70ebbc" font-weight="400" font-family="Consolas, monospace">'http://127.0.0.1:8765/convert/json' \</text>
+<text x="82" y="281" font-size="17" fill="#70ebbc" font-weight="400" font-family="Consolas, monospace">-H 'accept: */*' \</text>
+<text x="82" y="317" font-size="17" fill="#70ebbc" font-weight="400" font-family="Consolas, monospace">-H 'Content-Type: multipart/form-data' \</text>
+<text x="82" y="353" font-size="17" fill="#70ebbc" font-weight="400" font-family="Consolas, monospace">-F 'pages=1-2' \</text>
+<text x="82" y="389" font-size="17" fill="#70ebbc" font-weight="400" font-family="Consolas, monospace">-F 'grayscale=false' \</text>
+<text x="82" y="425" font-size="17" fill="#70ebbc" font-weight="400" font-family="Consolas, monospace">-F 'workers=4' \</text>
+<text x="82" y="461" font-size="17" fill="#70ebbc" font-weight="400" font-family="Consolas, monospace">-F 'format=png' \</text>
+<text x="82" y="497" font-size="17" fill="#70ebbc" font-weight="400" font-family="Consolas, monospace">-F 'file=@architecture_report.pdf;type=application/pdf' \</text>
+<text x="82" y="533" font-size="17" fill="#70ebbc" font-weight="400" font-family="Consolas, monospace">-F 'dpi=150' \</text>
+<text x="82" y="569" font-size="17" fill="#70ebbc" font-weight="400" font-family="Consolas, monospace">-F 'optimize=false' \</text>
+<text x="82" y="605" font-size="17" fill="#70ebbc" font-weight="400" font-family="Consolas, monospace">-F 'quality=90' \</text>
+<text x="82" y="641" font-size="17" fill="#70ebbc" font-weight="400" font-family="Consolas, monospace">-F 'combine=false'</text>
+<rect x="773" y="188" width="63" height="36" rx="9" fill="#ffe8e3" stroke="none"/>
+<text x="787" y="213" font-size="19" fill="#b12e22" font-weight="700">400</text>
+<text x="854" y="215" font-size="25" fill="#18263b" font-weight="700">Error: Bad Request</text>
+<text x="1230" y="214" font-size="18" fill="#53657d" font-weight="400">Undocumented</text>
+<text x="773" y="268" font-size="21" fill="#18263b" font-weight="700">Response body</text>
+<text x="1268" y="268" font-size="18" fill="#2463d7" font-weight="400">Download</text>
+<rect x="773" y="286" width="600" height="154" rx="12" fill="#152032" stroke="none"/>
+<text x="791" y="314" font-size="19" fill="#fff" font-weight="400" font-family="Consolas, monospace">{</text>
+<text x="791" y="340" font-size="19" fill="#70ebbc" font-weight="400" font-family="Consolas, monospace">"detail": "A process in the process pool was</text>
+<text x="791" y="366" font-size="19" fill="#70ebbc" font-weight="400" font-family="Consolas, monospace">terminated abruptly while the future was running</text>
+<text x="791" y="392" font-size="19" fill="#70ebbc" font-weight="400" font-family="Consolas, monospace">or pending."</text>
+<text x="791" y="418" font-size="19" fill="#fff" font-weight="400" font-family="Consolas, monospace">}</text>
+<text x="773" y="481" font-size="21" fill="#18263b" font-weight="700">Response headers</text>
+<text x="773" y="518" font-size="19" fill="#53657d" font-weight="400" font-family="Consolas, monospace">access-control-allow-origin: *</text>
+<text x="773" y="549" font-size="19" fill="#53657d" font-weight="400" font-family="Consolas, monospace">content-length: 107</text>
+<text x="773" y="580" font-size="19" fill="#53657d" font-weight="400" font-family="Consolas, monospace">content-type: application/json</text>
+<text x="773" y="611" font-size="19" fill="#53657d" font-weight="400" font-family="Consolas, monospace">date: Thu,17 Dec 2026 19:53:14 GMT</text>
+<text x="773" y="642" font-size="19" fill="#53657d" font-weight="400" font-family="Consolas, monospace">server: uvicorn</text>
+<text x="44" y="734" font-size="23" fill="#18263b" font-weight="700">Request URL</text>
+<text x="44" y="783" font-size="23" fill="#00775c" font-weight="400" font-family="Consolas, monospace">http://127.0.0.1:8765/convert/json</text>
+<text x="750" y="734" font-size="23" fill="#18263b" font-weight="700">Documented responses</text>
+<rect x="750" y="758" width="65" height="36" rx="9" fill="#d9f8e8" stroke="none"/>
+<text x="764" y="783" font-size="19" fill="#00775c" font-weight="700">200</text>
+<text x="835" y="784" font-size="23" fill="#18263b" font-weight="400">Successful Response</text>
+<text x="1300" y="784" font-size="20" fill="#53657d" font-weight="400">No links</text>
+<text x="750" y="839" font-size="20" fill="#00775c" font-weight="400" font-family="Consolas, monospace">application/json</text>
+<text x="968" y="839" font-size="20" fill="#53657d" font-weight="400">Example Value   |   Schema</text>
+<text x="1260" y="839" font-size="20" fill="#18263b" font-weight="400" font-family="Consolas, monospace">"string"</text>
+</svg>

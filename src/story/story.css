@@ -1,0 +1,196 @@
+.scene {
+  flex: 0 0 100%;
+  position: relative;
+  height: 100svh;
+  font-size: clamp(15px, 1.27vw, 29px);
+  font-weight: 420;
+  line-height: 1.18;
+}
+.scene h2 { font-size: min(3.9vw, 6.9svh); letter-spacing: -.065em }
+.story-line { inset: 0; width: 100%; height: 100%; pointer-events: none }
+.scene [data-enter] {
+  opacity: var(--enter, 0);
+  transform: translateY(calc(26px * (1 - var(--enter, 0))));
+}
+.curiosity {
+  position: absolute;
+  left: 51%; top: 40%;
+  translate: -50% -50%;
+  text-align: center;
+  white-space: nowrap;
+}
+.curiosity h2 { margin: .21em 0 .25em }
+.cutout {
+  display: block;
+  background: url('../../assets/story.webp') no-repeat;
+  background-size: 300% 300%;
+  aspect-ratio: 1;
+  width: min(9vw, 15svh);
+  flex: none;
+}
+.interests { margin-left: 16vw }
+.interests .cutout { position: absolute; translate: -50% -50% }
+.controller { top: 22%; left: 13%; background-size: 289% 300% }
+.arch-linux { top: 19%; left: 75%; background: url('../../assets/arch-linux.svg') center / contain no-repeat; width: min(7.7vw, 12.4svh) }
+.github { top: 73%; left: 21%; background: url('../../assets/github-purple.webp') center / contain no-repeat; rotate: 6deg; width: min(8.4vw, 14svh) }
+.cat { top: 87%; left: 47%; background-position: 0 50%; mask-image: linear-gradient(black 76%, transparent) }
+.slate { top: 71%; left: 60%; background-position: 50% 50%; rotate: 11deg; width: min(7.6vw, 13svh) }
+.leetcode { top: 76%; left: 82%; background: url('../../assets/interests.webp') center / 300% auto no-repeat; rotate: -12deg }
+
+.favorites { flex-basis: 124% }
+.favorites h2 { position: absolute; top: 25%; left: 11% }
+.interest {
+  display: flex; align-items: center; gap: 1.35em;
+  position: absolute; translate: 0 -50%;
+  width: 27%;
+}
+.interest h3 { margin: 0 0 .25em; font-size: 1.08em; font-weight: 600; letter-spacing: -.045em }
+.interest p, .curiosity p, .journey { color: #454442 }
+.story-line { stroke: var(--ink) }
+.interest .cutout { width: 38% }
+.psychology { top: 69%; left: 17% }
+.programming { top: 26%; left: 38% }
+.writing { top: 66%; left: 61% }
+.brain { background-position: 0 100%; scale: -1 1 }
+.computer { background: url('../../assets/hello-computer.webp') center 65% / auto 115% no-repeat; rotate: -13deg }
+.notebook { background: url('../../assets/pdf-notebook.webp') center / contain no-repeat; rotate: -8deg }
+
+.journey { flex-basis: 116%; font-size: clamp(14px, 1.12vw, 26px) }
+.journey ol { padding: 0; margin: 0; list-style: none }
+.journey li {
+  --stem: 10svh;
+  position: absolute; width: 16%; text-align: center;
+  translate: -50% 0;
+  padding-top: calc(var(--stem) + 1.4em);
+  opacity: var(--enter, 0);
+}
+.journey li::before, .journey li::after {
+  content: ''; position: absolute; left: 50%; top: 0; translate: -50% 0;
+  background: #999894;
+}
+.journey li::before { width: 1.5px; height: calc(var(--stem) * var(--enter, 0)) }
+.journey li::after { width: .5em; height: .5em; border-radius: 50%; top: calc(var(--stem) * var(--enter, 0) - .25em) }
+.journey li:nth-child(even) { translate: -50% -100%; padding: 0 0 calc(var(--stem) + 1.4em) }
+.journey li:nth-child(even)::before { top: auto; bottom: 0 }
+.journey li:nth-child(even)::after { top: auto; bottom: calc(var(--stem) * var(--enter, 0) - .25em) }
+.journey time { display: block; margin-top: .18em; color: #666562; font-size: .9em }
+.journey-copy {
+  position: absolute; inset: auto 5% 10%;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.journey-copy p:not(:last-child) { font: 400 min(3vw, 5svh)/1 'Times New Roman', serif; letter-spacing: -.055em; color: var(--ink) }
+.journey-copy em { font-style: normal; color: #696864 }
+.journey-copy p:last-child { max-width: 18em }
+
+.finale { margin-left: 19vw }
+.journey :is(ol, .journey-copy) { opacity: var(--thread, 1) }
+.ending {
+  position: absolute; inset: auto var(--edge) 4svh;
+  display: flex; justify-content: space-between; align-items: end; gap: 1rem;
+  opacity: var(--caption, 0);
+  visibility: hidden;
+  transform: translateY(calc(12px * (1 - var(--caption, 0))));
+}
+.finale.centered .ending { visibility: visible }
+.ending-ps {
+  margin: 0;
+  font-size: .82em;
+  font-weight: 450;
+  color: #5c5b57;
+  letter-spacing: -.025em;
+}
+.architecture {
+  position: absolute; left: 50%; top: 48%; translate: -50% -50%;
+  width: min(96vw, 154svh, calc(40svh + 1080px)); height: auto; overflow: visible;
+  fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round;
+  --tone: var(--paper);
+}
+.architecture .module {
+  --lit: color-mix(in srgb, var(--paper), var(--tone) 28%);
+  --base: color-mix(in srgb, var(--paper), var(--tone) 60%);
+  --side: color-mix(in srgb, var(--paper), var(--tone) 83%);
+  --dark: var(--tone);
+}
+.architecture .silhouette { stroke-width: 1.85 }
+.architecture .signal { vector-effect: non-scaling-stroke; stroke-width: clamp(2.4px, .235vw, 5px) }
+.architecture .etch { stroke-width: 1.05; opacity: .83 }
+.architecture .circuit { stroke-width: 1.1; stroke-opacity: .5 }
+.architecture text {
+  fill: var(--ink); stroke: none; font-size: 16.5px; font-weight: 650; letter-spacing: -.03em;
+}
+.architecture.portrait { width: min(96vw, 52svh); top: 45%; stroke-width: 2 }
+.architecture.portrait .silhouette { stroke-width: 2.2 }
+.architecture.portrait .etch { stroke-width: 1.35 }
+.architecture.portrait text { font-size: 20px }
+.ending div { text-align: right; font-size: .9em }
+.ending .button { position: relative; overflow: hidden; margin-top: 1em; font-weight: 500 }
+.ending .button > span {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  background: var(--ink); color: var(--paper);
+  transform: translate3d(calc(var(--fill, 0%) - 100%), 0, 0);
+}
+/* Keep the light label aligned with the dark one as the fill slides across. */
+.ending .button > span > span {
+  display: grid; place-items: center; height: 100%;
+  transform: translate3d(calc(100% - var(--fill, 0%)), 0, 0);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ending .button:hover { background: transparent; color: var(--ink); transform: translateY(-2px) }
+}
+.next { position: absolute; left: 50%; translate: -50% 0; padding: 16px }
+.next::before { content: ''; display: block; width: 10px; height: 10px; border: solid #83827e; border-width: 0 2px 2px 0; rotate: 45deg }
+
+@media (max-width: 960px), (max-aspect-ratio: 1/1) {
+  .favorites { flex-basis: 175% }
+  .journey { flex-basis: 220% }
+  .interests .cutout { width: min(13vw, 15svh) }
+  .curiosity h2, .favorites h2 { font-size: min(5.1vw, 6.4svh) }
+  .interest { gap: 1em }
+  .journey-copy p:not(:last-child) { font-size: min(4.5vw, 5svh) }
+}
+@media (max-width: 640px), (max-aspect-ratio: 3/4) {
+  .curiosity { top: 36%; left: 50%; width: 90%; white-space: normal; text-wrap: balance }
+  .curiosity h2 { font-size: 7vw }
+  .interests .cutout { width: min(18vw, 13svh) }
+  .controller { top: 18%; left: 20% }
+  .arch-linux { top: 21% }
+  .github { left: 17% }
+  .leetcode { left: 86% }
+  .favorites { flex-basis: 212% }
+  .favorites h2 { font-size: min(7vw, 5svh); left: 12%; top: 23% }
+  .interest { width: 28%; gap: 3vw; padding-right: 3vw; font-size: clamp(14px, 3.55vw, 19px) }
+  .interest div { min-width: 0; overflow-wrap: break-word }
+  .interest .cutout { width: 32% }
+  .journey { flex-basis: 315% }
+  .journey-copy p:not(:last-child) { font-size: 6.4vw }
+  .journey-copy p:last-child { width: 55vw }
+  .ending div { font-size: 14px }
+  .ending-ps { font-size: 13px; max-width: calc(50% - 24px) }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .scene { font-size: 13px }
+  .curiosity { top: 37% }
+  .curiosity h2 { font-size: min(5.1vw, 6.4svh) }
+  .favorites { flex-basis: 174% }
+  .favorites h2 { top: 25% }
+  .programming { top: 31% }
+  .interest .cutout { width: min(28%, 24svh) }
+  .journey { flex-basis: 220% }
+  .journey li { --stem: 6svh }
+  .journey-copy { bottom: 4% }
+  .journey-copy p:not(:last-child) { font-size: 5svh }
+  .ending div p { display: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  .interests, .finale { margin-left: 0 }
+  .favorites, .journey { height: auto; padding: 14svh var(--edge) 6svh }
+  .favorites .story-line, .journey .story-line { display: none }
+  .favorites h2, .interest, .journey-copy, .journey li, .journey li:nth-child(even) {
+    position: static; translate: none; padding: 0; width: auto;
+  }
+  .favorites h2 { text-align: center }
+  .interest { max-width: 29rem; margin: 3rem auto }
+  .journey li { margin-bottom: 2rem }
+  .journey li::before, .journey li::after { display: none }
+  .journey-copy { flex-direction: column; gap: 1em; text-align: center }
+}

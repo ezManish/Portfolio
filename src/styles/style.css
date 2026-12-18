@@ -1,0 +1,143 @@
+@font-face {
+  font-family: "DM Sans Variable";
+  src: url("../../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: Caveat;
+  src: url("../../node_modules/@fontsource/caveat/files/caveat-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  scrollbar-width: none;
+  overflow-anchor: none;
+  --paper: #f8f7f2;
+  --nav-fade: .25s;
+  --ink: #161513;
+  --red: #f04423;
+  --edge: clamp(24px,3.6vw,82px);
+  --ease: cubic-bezier(.22,.72,.26,1);
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 clamp(16px,1.35vw,24px)/1.25 "DM Sans Variable", Arial, sans-serif;
+  letter-spacing: -.035em;
+}
+:root.contact-locked { overflow: hidden; overscroll-behavior: none }
+:root::-webkit-scrollbar { display: none }
+* { box-sizing: border-box }
+body, figure, h1, h2, p { margin: 0 }
+body:has(dialog[open]), body.drawing { overflow: hidden }
+button, a {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button { background: none; border: 0; padding: 0 }
+:focus-visible { outline: 2px dashed var(--red); outline-offset: 5px }
+.symbols { position: absolute }
+a svg { width: .87em; height: .87em; transition: transform .32s var(--ease) }
+header, nav, .actions, .intro-bar, .work-head, .filters, figcaption {
+  display: flex;
+  align-items: center;
+}
+header {
+  position: fixed;
+  z-index: 6;
+  inset: 0 0 auto;
+  justify-content: space-between;
+  padding: clamp(19px,3.8svh,52px) var(--edge);
+  pointer-events: none;
+  transition: color var(--nav-fade), background-color var(--nav-fade);
+}
+header.at-contact { background: var(--paper) }
+header.dark { background: var(--ink); color: var(--paper) }
+body.home-returning header { transition: color .18s, background-color .06s }
+header > * { pointer-events: auto }
+.logo {
+  font: 400 clamp(37px,3.25vw,60px)/1 'Times New Roman',serif;
+  letter-spacing: -.08em;
+  display: flex;
+}
+.logo img { width: .51em; height: .51em; margin: .04em 0 0 .09em; transition: transform .5s var(--ease) }
+.logo:hover img { transform: rotate(135deg) }
+nav { gap: clamp(20px,2.7vw,60px); font-weight: 570; font-size: 1.06rem }
+nav :is(a, #open-profile), .filters button { position: relative; padding-block: .44em; white-space: nowrap }
+nav :is(a, #open-profile)::after, .filters button::after {
+  content: ""; position: absolute; inset: auto 0 .26em;
+  height: 2px; background: currentColor;
+  transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease);
+}
+nav :is(a, #open-profile):hover::after, .filters button[aria-pressed=true]::after { transform: scaleX(1) }
+nav svg { width: .73em; height: .73em }
+#pencil { --sep: 1.5em; position: relative; display: flex; align-items: center; padding: 7px; margin: 0 -7px 0 calc(var(--sep) - 6px) }
+#pencil::before { content: ""; position: absolute; left: calc(6px - var(--sep)); top: 50%; translate: 0 -50%; width: 1px; height: 1.25em; background: currentColor; opacity: .25; pointer-events: none }
+#pencil svg { width: 1.4em; transition: transform .25s }
+#pencil:hover svg, #pencil[aria-pressed=true] svg { transform: rotate(-12deg); color: var(--red) }
+
+h2 {
+  font: 400 min(7.8vw,11svh)/.92 'Times New Roman',serif;
+  letter-spacing: -.075em;
+}
+
+@media (hover:hover) {
+  .button:hover { background: var(--ink); color: var(--paper) }
+  .button.solid:hover { background: var(--red); border-color: var(--red) }
+  a:hover svg { transform: translate(12%,-12%) }
+  .scroll:hover { color: var(--red) }
+}
+dialog {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: none;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  color: var(--ink);
+  background: var(--paper);
+}
+dialog::backdrop { background: transparent }
+dialog button { width: 48px; height: 48px; font-size: 28px }
+dialog button:hover { color: var(--red) }
+.close { position: fixed; top: 1svh; right: 1vw; font-size: 36px }
+
+@media (max-width: 700px) and (orientation: portrait) {
+  :root { --edge: 5.2vw }
+  header { padding-block: 2.4svh }
+  .logo { font-size: 34px }
+  nav { gap: 4.2vw; font-size: clamp(14px,3.9vw,17px) }
+  #pencil { --sep: 3.8vw }
+}
+@media (max-width: 374px) {
+  :root { --edge: 4vw }
+  .logo { font-size: 29px }
+  nav { gap: 3vw }
+  #pencil { --sep: 2.5vw }
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  header { padding-block: 10px }
+  .logo { font-size: 30px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important }
+}
+
+:root.booting body { opacity: 0 }
+:root.restoring :is(header, .project, .caption, dialog, dialog *) {
+  transition: none !important;
+}
+dialog[data-restored][open],
+dialog[data-restored][open] :is(#profile-name, .profile-details, .profile-photo *) {
+  animation: none !important;
+}
+nav [aria-current="location"]::after { transform: scaleX(1) }

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2640" height="1200" viewBox="0 0 1540 700" font-family="Arial,Helvetica,sans-serif"><title>CuratiX Vault — Board</title>
+<defs><radialGradient id="glow" cx="55%" cy="60%" r="68%"><stop stop-color="#1d1d29"/><stop offset="1" stop-color="#090a0e"/></radialGradient><linearGradient id="metal" x2=".9" y2=".4"><stop stop-color="#fff"/><stop offset="1" stop-color="#a19fc0"/></linearGradient><linearGradient id="card" x2=".4" y2="1"><stop stop-color="#22232c"/><stop offset="1" stop-color="#15151c"/></linearGradient><pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#ffffff16"/></pattern></defs>
+<rect x="0" y="0" width="1540" height="700" rx="0" fill="url(#glow)" stroke="none"/>
+<rect x="0" y="0" width="1540" height="700" rx="0" fill="url(#dots)" stroke="none"/>
+<rect x="0" y="0" width="1540" height="90" rx="0" fill="#0a0b10" stroke="none"/>
+<path transform="translate(0 89) scale(1)" d="M0 0H1540" stroke="#23232a" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="74" y="23" width="44" height="44" rx="12" fill="#fafafc" stroke="none"/>
+<path transform="translate(74 23) scale(1)" d="M22 10 34 22 22 34 10 22Z M22 17 27 22 22 27 17 22Z" stroke="#0a0a0e" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="132" y="54" font-size="24" fill="#fafafc" font-weight="700" text-anchor="start" letter-spacing="-0.8">CuratiX Vault</text>
+<rect x="1195" y="20" width="207" height="50" rx="25" fill="#191a20" stroke="#36363e"/>
+<clipPath id="avatar"><circle cx="1220" cy="45" r="18"/></clipPath><image x="1202" y="27" width="36" height="36" clip-path="url(#avatar)" href="data:image/png;base64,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"/>
+<text x="1250" y="52" font-size="19" fill="#fafafc" font-weight="600" text-anchor="start" letter-spacing="0">Manish Kumar</text>
+<path transform="translate(1430 31) scale(1.15)" d="M10 3H4v18h6M9 12h13m-5-5 5 5-5 5" stroke="#b5b5c2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74" y="197" font-size="52" fill="#fafafc" font-weight="700" text-anchor="start" letter-spacing="-2.4">Welcome back, Manish</text>
+<text x="76" y="244" font-size="24" fill="#b5b5c2" font-weight="400" text-anchor="start" letter-spacing="0">3 boards in your vault</text>
+<rect x="1259" y="165" width="207" height="60" rx="30" fill="#fafafc" stroke="none"/>
+<path transform="translate(1286 184) scale(1)" d="M2 11h18M11 2v18" stroke="#0a0a0e" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1326" y="202" font-size="21" fill="#0a0a0e" font-weight="700" text-anchor="start" letter-spacing="0">New Board</text>
+<rect x="74" y="306" width="448" height="288" rx="22" fill="url(#card)" stroke="#36363e"/>
+<rect x="94" y="306" width="408" height="4" rx="2" fill="#ff4865" stroke="none"/>
+<rect x="102" y="337" width="62" height="62" rx="17" fill="#ff486516" stroke="#ff486555"/>
+<text x="133" y="379" font-size="31" fill="#fafafc" font-weight="400" text-anchor="middle" letter-spacing="0">🔥</text>
+<path transform="translate(469 352) scale(1)" d="M6 4l8 8-8 8" stroke="#b5b5c2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="102" y="450" font-size="26" fill="#fafafc" font-weight="700" text-anchor="start" letter-spacing="-1">Code Nakshatra 2.0</text>
+<path transform="translate(102 478) scale(0.85)" d="M3 20v-2q0-5 6-5t6 5v2M5 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M17 4q5 3 0 6M18 14q4 1 4 6" stroke="#b5b5c2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="128" y="494" font-size="17" fill="#b5b5c2" font-weight="400" text-anchor="start" letter-spacing="0">Members</text>
+<path transform="translate(220 478) scale(0.85)" d="M2 20V4h8l3 3h9v13ZM2 20l4-9h16" stroke="#b5b5c2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="246" y="494" font-size="17" fill="#b5b5c2" font-weight="400" text-anchor="start" letter-spacing="0">Files</text>
+<path transform="translate(310 478) scale(0.85)" d="M3 3h18v18H3ZM3 9h18M9 9v12" stroke="#b5b5c2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="336" y="494" font-size="17" fill="#b5b5c2" font-weight="400" text-anchor="start" letter-spacing="0">NAMESPACE</text>
+<path transform="translate(102 521) scale(0.99)" d="M0 0H392" stroke="#36363e" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="340" y="539" width="154" height="34" rx="9" fill="#1f2028" stroke="#36363e"/>
+<text x="417" y="562" font-size="14" fill="#d2d1de" font-weight="600" text-anchor="middle" letter-spacing="1.1">PARTICIPATED</text>
+<rect x="546" y="306" width="448" height="288" rx="22" fill="url(#card)" stroke="#36363e"/>
+<rect x="566" y="306" width="408" height="4" rx="2" fill="#ff8b29" stroke="none"/>
+<rect x="574" y="337" width="62" height="62" rx="17" fill="#ff8b2916" stroke="#ff8b2955"/>
+<text x="605" y="379" font-size="31" fill="#fafafc" font-weight="400" text-anchor="middle" letter-spacing="0">💖</text>
+<path transform="translate(941 352) scale(1)" d="M6 4l8 8-8 8" stroke="#b5b5c2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="574" y="450" font-size="26" fill="#fafafc" font-weight="700" text-anchor="start" letter-spacing="-1">Curatix</text>
+<path transform="translate(574 478) scale(0.85)" d="M3 20v-2q0-5 6-5t6 5v2M5 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M17 4q5 3 0 6M18 14q4 1 4 6" stroke="#b5b5c2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="600" y="494" font-size="17" fill="#b5b5c2" font-weight="400" text-anchor="start" letter-spacing="0">Members</text>
+<path transform="translate(692 478) scale(0.85)" d="M2 20V4h8l3 3h9v13ZM2 20l4-9h16" stroke="#b5b5c2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="718" y="494" font-size="17" fill="#b5b5c2" font-weight="400" text-anchor="start" letter-spacing="0">Files</text>
+<path transform="translate(782 478) scale(0.85)" d="M3 3h18v18H3ZM3 9h18M9 9v12" stroke="#b5b5c2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="808" y="494" font-size="17" fill="#b5b5c2" font-weight="400" text-anchor="start" letter-spacing="0">Unstop</text>
+<path transform="translate(574 521) scale(0.99)" d="M0 0H392" stroke="#36363e" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="812" y="539" width="154" height="34" rx="9" fill="#1f2028" stroke="#36363e"/>
+<text x="889" y="562" font-size="14" fill="#d2d1de" font-weight="600" text-anchor="middle" letter-spacing="1.1">PARTICIPATED</text>
+<rect x="1018" y="306" width="448" height="288" rx="22" fill="url(#card)" stroke="#36363e"/>
+<rect x="1038" y="306" width="408" height="4" rx="2" fill="#fa54aa" stroke="none"/>
+<rect x="1046" y="337" width="62" height="62" rx="17" fill="#fa54aa16" stroke="#fa54aa55"/>
+<text x="1077" y="379" font-size="31" fill="#fafafc" font-weight="400" text-anchor="middle" letter-spacing="0">📋</text>
+<path transform="translate(1413 352) scale(1)" d="M6 4l8 8-8 8" stroke="#b5b5c2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1046" y="450" font-size="26" fill="#fafafc" font-weight="700" text-anchor="start" letter-spacing="-1">Google Solution Challenge 2026</text>
+<path transform="translate(1046 478) scale(0.85)" d="M3 20v-2q0-5 6-5t6 5v2M5 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M17 4q5 3 0 6M18 14q4 1 4 6" stroke="#b5b5c2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1072" y="494" font-size="17" fill="#b5b5c2" font-weight="400" text-anchor="start" letter-spacing="0">Members</text>
+<path transform="translate(1164 478) scale(0.85)" d="M2 20V4h8l3 3h9v13ZM2 20l4-9h16" stroke="#b5b5c2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1190" y="494" font-size="17" fill="#b5b5c2" font-weight="400" text-anchor="start" letter-spacing="0">Files</text>
+<path transform="translate(1254 478) scale(0.85)" d="M3 3h18v18H3ZM3 9h18M9 9v12" stroke="#b5b5c2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1280" y="494" font-size="17" fill="#b5b5c2" font-weight="400" text-anchor="start" letter-spacing="0">Hack 2 Skill</text>
+<path transform="translate(1046 521) scale(0.99)" d="M0 0H392" stroke="#36363e" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1284" y="539" width="154" height="34" rx="9" fill="#1f2028" stroke="#36363e"/>
+<text x="1361" y="562" font-size="14" fill="#d2d1de" font-weight="600" text-anchor="middle" letter-spacing="1.1">PARTICIPATED</text>
+</svg>

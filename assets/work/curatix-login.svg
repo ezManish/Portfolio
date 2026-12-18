@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2640" height="1200" viewBox="0 0 1540 700" font-family="Arial,Helvetica,sans-serif"><title>CuratiX Vault — Sign in</title>
+<defs><radialGradient id="glow" cx="24%" cy="54%" r="68%"><stop stop-color="#24203f"/><stop offset="1" stop-color="#090a0e"/></radialGradient><linearGradient id="metal" x2=".9" y2=".4"><stop stop-color="#fff"/><stop offset="1" stop-color="#a19fc0"/></linearGradient><linearGradient id="card" x2=".4" y2="1"><stop stop-color="#22232c"/><stop offset="1" stop-color="#15151c"/></linearGradient><pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#ffffff16"/></pattern></defs>
+<rect x="0" y="0" width="1540" height="700" rx="0" fill="url(#glow)" stroke="none"/>
+<rect x="0" y="0" width="1540" height="700" rx="0" fill="url(#dots)" stroke="none"/>
+<path transform="translate(411 350) scale(0.92)" d="M0 -300 355 0 0 300 -355 0Z" stroke="#948ce722" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(411 350) scale(1.0150000000000001)" d="M0 -300 355 0 0 300 -355 0Z" stroke="#948ce722" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(411 350) scale(1.11)" d="M0 -300 355 0 0 300 -355 0Z" stroke="#948ce722" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(411 350) scale(1.205)" d="M0 -300 355 0 0 300 -355 0Z" stroke="#948ce722" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(411 350) scale(1.3)" d="M0 -300 355 0 0 300 -355 0Z" stroke="#948ce722" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(411 350) scale(1.395)" d="M0 -300 355 0 0 300 -355 0Z" stroke="#948ce722" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="165" y="223" width="68.2" height="68.2" rx="18.6" fill="#fafafc" stroke="none"/>
+<path transform="translate(165 223) scale(1.55)" d="M22 10 34 22 22 34 10 22Z M22 17 27 22 22 27 17 22Z" stroke="#0a0a0e" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="160" y="393" font-size="85" fill="#fafafc" font-weight="700" text-anchor="start" letter-spacing="-4.5">CuratiX Vault</text>
+<text x="165" y="451" font-size="25" fill="#b5b5c2" font-weight="400" text-anchor="start" letter-spacing="0">Your team's hackathon command center</text>
+<rect x="840" y="49" width="544" height="602" rx="26" fill="url(#card)" stroke="#41424d"/>
+<rect x="883" y="92" width="458" height="62" rx="15" fill="#fafafc" stroke="none"/>
+<g transform="translate(991 111)"><path fill="#4285F4" d="M22 12.2q0-1-.2-2H12v4h5.6q-.4 2-2 3v2.7h3.5Q22 17 22 12.2"/><path fill="#34A853" d="M12 22q4.4 0 7.1-2.1l-3.5-2.7Q14 18.3 12 18a6 6 0 0 1-5.7-4.1H3v2.7A10 10 0 0 0 12 22"/><path fill="#FBBC05" d="M6.3 13.9a6 6 0 0 1 0-3.8V7.4H3a10 10 0 0 0 0 9.2Z"/><path fill="#EA4335" d="M12 6q2.5 0 4.2 1.6l3-3Q16.3 2 12 2a10 10 0 0 0-9 5.4l3.3 2.7A6 6 0 0 1 12 6"/></g><text x="1028" y="130" font-size="20" fill="#0a0a0e" font-weight="700" text-anchor="start" letter-spacing="0">Continue with Google</text>
+<path transform="translate(883 202) scale(1)" d="M0 0h192M266 0h192" stroke="#36363e" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1112" y="208" font-size="16" fill="#b5b5c2" font-weight="400" text-anchor="middle" letter-spacing="0">OR</text>
+<text x="884" y="261" font-size="16" fill="#b5b5c2" font-weight="700" text-anchor="start" letter-spacing="1">EMAIL ADDRESS</text>
+<rect x="883" y="278" width="458" height="61" rx="13" fill="#101117" stroke="#36363e"/>
+<path transform="translate(902 296) scale(1)" d="M2 4h20v16H2ZM2 5l10 8 10-8" stroke="#b5b5c2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="945" y="316" font-size="20" fill="#b5b5c2" font-weight="400" text-anchor="start" letter-spacing="0">you@example.com</text>
+<text x="884" y="383" font-size="16" fill="#b5b5c2" font-weight="700" text-anchor="start" letter-spacing="1">PASSWORD</text>
+<rect x="883" y="400" width="458" height="61" rx="13" fill="#101117" stroke="#36363e"/>
+<path transform="translate(902 418) scale(1)" d="M4 10h16v11H4ZM7 10V7a5 5 0 0 1 10 0v3" stroke="#b5b5c2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="945" y="438" font-size="20" fill="#b5b5c2" font-weight="400" text-anchor="start" letter-spacing="0">••••••••</text>
+<path transform="translate(1295 418) scale(1)" d="M1 12Q12-3 23 12 12 27 1 12ZM9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0" stroke="#b5b5c2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="883" y="493" width="458" height="62" rx="14" fill="#fafafc" stroke="none"/>
+<text x="1112" y="532" font-size="21" fill="#0a0a0e" font-weight="700" text-anchor="middle" letter-spacing="0">Please wait...</text>
+<text x="968" y="606" font-size="18" fill="#b5b5c2" font-weight="400" text-anchor="start" letter-spacing="0">Don't have an account?</text>
+<text x="1170" y="606" font-size="18" fill="#fafafc" font-weight="700" text-anchor="start" letter-spacing="0">Sign up</text>
+</svg>

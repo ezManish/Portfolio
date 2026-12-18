@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <script>
+    history.scrollRestoration = 'manual'
+    document.documentElement.classList.add('booting')
+    // Reveal the page even if a module fails. Don't wait for every image.
+    const revealPage = () => document.documentElement.classList.remove('booting')
+    document.addEventListener('DOMContentLoaded', revealPage, { once: true })
+    setTimeout(revealPage, 2500)
+  </script>
+  <title>Manish Kumar — Backend Developer</title>
+  <meta name="description" content="Manish Kumar’s backend development portfolio. Explore projects, technical case studies, and the story behind the code.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Manish Kumar — Backend Developer">
+  <meta property="og:description" content="Manish Kumar’s backend development portfolio. Explore projects, technical case studies, and the story behind the code.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Manish Kumar — Backend Developer">
+  <meta name="twitter:description" content="Manish Kumar’s backend development portfolio. Explore projects, technical case studies, and the story behind the code.">
+  <link rel="icon" href="./star.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2">
+  <link rel="stylesheet" href="./src/styles/style.css">
+  <link rel="stylesheet" href="./src/landing/landing.css">
+  <link rel="stylesheet" href="./src/projects/gallery.css">
+  <link rel="stylesheet" href="./src/contact/contact.css">
+  <link rel="stylesheet" href="./src/sketch/sketch.css">
+  <link rel="stylesheet" href="./src/story/story.css">
+  <link rel="stylesheet" href="./src/dialogs/about.css">
+  <link rel="stylesheet" href="./src/dialogs/badges.css">
+  <link rel="stylesheet" href="./src/projects/projects.css">
+  <link rel="stylesheet" href="./src/projects/work-intro.css">
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M4 20 20 4M4 4h16v16" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+  </svg>
+  <header>
+    <a class="logo" href="#home" aria-label="Manish, home">Manish<img src="./star.svg" alt=""></a>
+    <nav aria-label="Main">
+      <button id="open-profile" aria-haspopup="dialog" aria-controls="profile">about</button>
+      <a href="#work">work</a>
+      <a href="#contact">contact <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <button id="pencil" aria-label="Draw on the page" title="Draw on the page" aria-pressed="false">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+          <path d="m8 17 14-14q1-1 3 1l2 2q1.6 1.6.5 3L14 22l-8 2.5zM8 17q4 0 6 5m5-16 6 6M7 22l1 1M3 29q5-3 11-2c7 2 10 1 15-1"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+  <main>
+    <section id="home" aria-label="Introduction">
+      <div class="stage">
+        <div class="track">
+          <div class="intro">
+            <div class="art" aria-hidden="true">
+              <svg class="thread left" viewBox="0 0 600 500" preserveAspectRatio="none">
+                <path d="M-10 222C145 130 251 365 342 252C411 165 301 161 312 240C326 347 506 313 603 216"/>
+              </svg>
+              <svg class="thread right" viewBox="0 0 600 500" preserveAspectRatio="none">
+                <path d="M-2 224C102 316 237 264 290 208C365 128 255 110 262 195C272 320 438 126 602 235"/>
+              </svg>
+              <svg id="character" viewBox="0 0 600 500"></svg>
+              <div class="note" hidden>that's me!
+                <svg viewBox="0 0 130 80"><path pathLength="1" d="M116 7C111 57 57 66 60 39C64 13 103 71 7 69m14-14L6 69l20 7"/></svg>
+              </div>
+            </div>
+            <div class="intro-bar">
+              <div>
+                <h1>Hi, I’m <span>Manish<svg viewBox="0 0 128 16"><path pathLength="1" d="M3 11Q46 0 124 5L38 13"/></svg></span>.</h1>
+                <p>CS student &amp; backend developer</p>
+              </div>
+              <a class="scroll" href="#about"><i></i>scroll to explore</a>
+              <div class="actions">
+                <a class="button solid" href="https://ezmanish-os.vercel.app/" target="_blank" rel="noopener noreferrer">Open OS <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              </div>
+            </div>
+          </div>
+          <section id="about" class="scene interests" aria-labelledby="bio">
+            <svg class="story-line" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+            <div class="curiosity" data-enter>
+              <p>i study computer science at Galgotias University.</p>
+              <h2 id="bio">what happens after a click?</h2>
+              <p>that’s the part i like to build.</p>
+            </div>
+            <i class="cutout controller" data-enter aria-hidden="true"></i>
+            <i class="cutout arch-linux" data-enter aria-hidden="true"></i>
+            <i class="cutout github" data-enter aria-hidden="true"></i>
+            <i class="cutout cat" data-enter aria-hidden="true"></i>
+            <i class="cutout slate" data-enter aria-hidden="true"></i>
+            <i class="cutout leetcode" data-enter aria-hidden="true"></i>
+          </section>
+          <section class="scene favorites" aria-labelledby="favorites-title">
+            <svg class="story-line" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+              <path/>
+            </svg>
+            <h2 id="favorites-title" data-enter>three problems<br>i’ve solved<br>with code.</h2>
+            <div class="interest psychology" data-enter>
+              <i class="cutout brain" aria-hidden="true"></i>
+              <div><h3>finding patterns.</h3><p>my Python pipeline, TRAJECT, grouped over 10,000 posts into 712 distinct narratives.</p></div>
+            </div>
+            <div class="interest programming" data-enter>
+              <i class="cutout computer" aria-hidden="true"></i>
+              <div><h3>handling traffic.</h3><p>i co-built TrafficControl to limit how many requests a Spring Boot service handles at once.</p></div>
+            </div>
+            <div class="interest writing" data-enter>
+              <i class="cutout notebook" aria-hidden="true"></i>
+              <div><h3>converting PDFs.</h3><p>with eight workers, my tool turned 113 pages into images in under five seconds.</p></div>
+            </div>
+          </section>
+          <section class="scene journey" aria-label="Manish’s timeline">
+            <svg class="story-line" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 270C333.333 310 666.667 394 1000 240"/>
+            </svg>
+            <ol>
+              <li>started my B.Tech<br>at Galgotias University<time>2024</time></li>
+              <li>won GDG TechSprint<time>Jan 2026</time></li>
+              <li>placed first at the<br>Idea Discovery Ideathon<time>2026</time></li>
+              <li>ranked #34 globally in<br>GirlScript Summer of Code<time>2026</time></li>
+            </ol>
+            <div class="journey-copy">
+              <p data-enter>450+ <em>problems solved.</em></p>
+              <p data-enter>100+ <em>pull requests merged.</em></p>
+              <p data-enter>i contributed to seven open-source projects and became a collaborator on AlgoBuddy.</p>
+            </div>
+          </section>
+          <section class="scene finale" aria-label="System architecture">
+            <svg class="story-line" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+              <path/>
+            </svg>
+            <svg class="architecture" role="img" aria-label="A request flows through application logic, event streaming, data storage and infrastructure to a system response."></svg>
+            <div class="ending">
+              <p class="ending-ps">P.S. I use Arch, btw.</p>
+              <a class="next" href="#work" aria-label="Scroll to selected work"></a>
+              <div>
+                <p>keep scrolling<br>for selected work.</p>
+                <a class="button" href="#work">view work<span aria-hidden="true"><span>view work</span></span></a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section id="work" aria-labelledby="selected">
+      <div class="work-head">
+        <h2 id="selected">Selected work<sup></sup></h2>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button aria-pressed="true">all</button>
+          <button aria-pressed="false">backend</button>
+          <button aria-pressed="false">tools</button>
+          <button aria-pressed="false">apps</button>
+        </div>
+      </div>
+      <div class="gallery"></div>
+    </section>
+  </main>
+  <div id="work-intro" aria-hidden="true" hidden>
+    <div class="work-intro-stage">
+      <h2 class="work-intro-title">Enough with the introduction.<br>Let the work do the talking.</h2>
+      <div class="work-tiles"></div>
+    </div>
+  </div>
+  <footer id="contact">
+    <div class="contact-frame">
+      <div class="contact-scene">
+        <pre class="ascii-hills" aria-hidden="true"></pre>
+        <svg class="ascii-hello" viewBox="0 0 33 16" role="img" aria-label="Hello World"><path/></svg>
+        <div class="mascot cat-dj" aria-hidden="true"><span>beautifying the<br>interweb</span></div>
+        <div class="mascot vr-bunny" aria-hidden="true"><span>drop me<br>a line</span></div>
+        <form id="compose" aria-label="Send a message" action="https://api.web3forms.com/submit" method="POST">
+          <p class="compose-title">Let’s stay in touch</p>
+          <input type="hidden" name="access_key" value="1b88edcd-664f-4bdd-a224-5934c4059160">
+          <input type="hidden" name="subject" value="New message from Manish’s portfolio">
+          <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+          <input name="name" aria-label="Name" placeholder="Your name" autocomplete="name" maxlength="100" required pattern=".*\S.*">
+          <input name="email" aria-label="Email" placeholder="Your email" autocomplete="email" type="email" maxlength="254" required>
+          <textarea name="message" aria-label="Message" placeholder="Your message" rows="2" maxlength="5000" required></textarea>
+          <button type="submit"><span>Send mail</span></button>
+          <p role="status"></p>
+        </form>
+      </div>
+    </div>
+  </footer>
+  <dialog id="project-preview" aria-labelledby="project-title">
+    <div class="preview-backdrop" aria-hidden="true"></div>
+    <button class="close" aria-label="Close preview" autofocus>×</button>
+    <article class="case-study">
+      <figure>
+        <img alt="">
+        <figcaption>
+          <div aria-live="polite"><strong id="project-title"></strong><span></span></div>
+          <button class="read-project" aria-controls="project-details">details ↓</button>
+          <div><button class="prev-project" aria-label="Previous project">←</button><button class="next-project" aria-label="Next project">→</button></div>
+        </figcaption>
+      </figure>
+      <div id="project-details" tabindex="-1"></div>
+    </article>
+  </dialog>
+  <dialog id="profile" aria-labelledby="profile-name">
+    <div class="profile-bar">
+      <span><img src="./star.svg" alt="">about me</span>
+      <button type="button" autofocus aria-label="Close About">
+        close
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4Q12 13 20 20M20 4Q10 13 4 20"/></svg>
+      </button>
+    </div>
+    <div class="profile-body">
+      <h2 id="profile-name">Manish <span>Kumar<svg viewBox="0 0 230 22" aria-hidden="true">
+        <path pathLength="1" d="M3 18Q95 -2 226 8Q140 10 69 20"/>
+      </svg></span></h2>
+      <div class="profile-photo">
+        <svg viewBox="0 0 400 600" aria-hidden="true">
+          <path class="profile-thread" pathLength="1" d="M92 424C22 453 -53 457 -38 397C-17 315 159 254 317 256C440 258 463 312 406 335C362 353 388 227 495 231C560 233 600 323 706 315S1000 200 1800 240"/>
+          <path class="profile-rays" pathLength="1" d="M87 47L70 12M68 66L26 40M60 90L32 86"/>
+        </svg>
+        <img loading="lazy" src="./assets/manish-ink.webp" width="1024" height="1536" decoding="async" fetchpriority="low" alt="Ink portrait of Manish Kumar wearing sunglasses">
+      </div>
+      <div class="profile-details">
+        <p>I’m a computer science student building backend services, data pipelines, and developer tools with Java and Python.</p>
+        <dl>
+          <div><dt>Degree</dt><dd>Bachelor of Technology (B.Tech)<br>Computer Science and Engineering</dd></div>
+          <div><dt>University</dt><dd>Galgotias University, Greater Noida</dd></div>
+          <div><dt>Years</dt><dd>2024 – 2028</dd></div>
+          <div><dt>CGPA</dt><dd>8.64 / 10</dd></div>
+          <div class="impact-row">
+            <dt><button id="open-certificate" type="button" aria-haspopup="dialog" aria-controls="certificate">Open Source</button></dt>
+            <dd>
+              <span class="impact-headline"><span>#34 globally</span><span class="impact-sep" aria-hidden="true">/</span><span>100+ PRs merged</span></span>
+              <span class="impact-note">GSSoC ’26 S-Tier · AlgoBuddy Collaborator across 7 repos</span>
+            </dd>
+          </div>
+          <div class="impact-row">
+            <dt>DSA &amp; Wins</dt>
+            <dd>
+              <span class="impact-headline"><span>450+ solved</span><span class="impact-sep" aria-hidden="true">/</span><span>1600+ LeetCode</span></span>
+              <span class="impact-note">GDG TechSprint ’26 Winner · 1st at Idea Discovery Ideathon</span>
+            </dd>
+          </div>
+        </dl>
+        <section class="profile-stack" aria-label="Tech stack">
+          <h3 class="profile-stack-title">Tech Stack</h3>
+          <ul class="tech-deck">
+            <li><button type="button" aria-pressed="false"><span class="tech-tile"><img src="./assets/tech/cpp.svg" alt="" width="24" height="24"><span>C++</span></span></button></li>
+            <li><button type="button" aria-pressed="false"><span class="tech-tile"><img src="./assets/tech/java.svg" alt="" width="24" height="24"><span>Java</span></span></button></li>
+            <li><button type="button" aria-pressed="false"><span class="tech-tile"><img src="./assets/tech/python.svg" alt="" width="24" height="24"><span>Python</span></span></button></li>
+            <li><button type="button" aria-pressed="false"><span class="tech-tile"><img src="./assets/tech/springboot.svg" alt="" width="24" height="24"><span>Spring Boot</span></span></button></li>
+            <li><button type="button" aria-pressed="false"><span class="tech-tile"><img src="./assets/tech/mysql.svg" alt="" width="24" height="24"><span>MySQL</span></span></button></li>
+            <li><button type="button" aria-pressed="false"><span class="tech-tile"><img src="./assets/tech/html.svg" alt="" width="24" height="24"><span>HTML</span></span></button></li>
+            <li><button type="button" aria-pressed="false"><span class="tech-tile"><img src="./assets/tech/css.svg" alt="" width="24" height="24"><span>CSS</span></span></button></li>
+            <li><button type="button" aria-pressed="false"><span class="tech-tile"><img src="./assets/tech/javascript.svg" alt="" width="24" height="24"><span>JavaScript</span></span></button></li>
+            <li><button type="button" data-initial aria-pressed="false"><span class="tech-tile"><img src="./assets/tech/git.svg" alt="" width="24" height="24"><span>Git</span></span></button></li>
+            <li><button type="button" aria-pressed="false"><span class="tech-tile"><img src="./assets/tech/redis.svg" alt="" width="24" height="24"><span>Redis</span></span></button></li>
+            <li><button type="button" aria-pressed="false"><span class="tech-tile"><img src="./assets/tech/docker.svg" alt="" width="24" height="24"><span>Docker</span></span></button></li>
+            <li><button type="button" aria-pressed="false"><span class="tech-tile"><img src="./assets/tech/postman.svg" alt="" width="24" height="24"><span>Postman</span></span></button></li>
+            <li><button type="button" aria-pressed="false"><span class="tech-tile"><img src="./assets/tech/render.svg" alt="" width="24" height="24"><span>Render</span></span></button></li>
+            <li><button type="button" aria-pressed="false"><span class="tech-tile"><img src="./assets/tech/vercel.svg" alt="" width="24" height="24"><span>Vercel</span></span></button></li>
+            <li><button type="button" aria-pressed="false"><span class="tech-tile"><img src="./assets/tech/illustrator.svg" alt="" width="24" height="24"><span>Adobe Illustrator</span></span></button></li>
+          </ul>
+        </section>
+        <section class="profile-badges" aria-label="Badges">
+          <h3 class="profile-badges-title">Badges</h3>
+          <div class="profile-badges-layout">
+            <div class="badge-deck" role="button" tabindex="0" aria-label="Cycle credential badges">
+              <article class="badge-card" data-tone="cisco" data-title="Networking Basics" data-sub="Cisco Networking Academy · Verified">
+                <div class="badge-art"><img src="./assets/badges/cisco-networking.webp" alt="Cisco Networking Basics badge" width="400" height="400" loading="lazy"></div>
+                <div class="badge-foot"><span>Cisco NetAcad</span><span>01</span></div>
+              </article>
+              <article class="badge-card" data-tone="top50" data-title="Top 50 Global Rank" data-sub="GSSoC ’26 · Ranked #34 Worldwide">
+                <div class="badge-art"><img src="./assets/badges/gssoc-top50.webp" alt="GSSoC 2026 Top 50 Rank badge" width="400" height="400" loading="lazy"></div>
+                <div class="badge-foot"><span>GSSoC ’26</span><span>02</span></div>
+              </article>
+              <article class="badge-card" data-tone="solution" data-title="Solution Challenge" data-sub="Google Build with AI · Hack2Skill India">
+                <div class="badge-art"><img src="./assets/badges/google-solution-challenge.jpg" alt="Google Solution Challenge badge" width="400" height="400" loading="lazy"></div>
+                <div class="badge-foot"><span>Google · H2S</span><span>03</span></div>
+              </article>
+              <article class="badge-card" data-tone="champion" data-title="GSSoC Champion" data-sub="GirlScript Summer of Code ’26">
+                <div class="badge-art"><img src="./assets/badges/gssoc-champion.webp" alt="GSSoC 2026 Champion badge" width="400" height="400" loading="lazy"></div>
+                <div class="badge-foot"><span>GSSoC ’26</span><span>04</span></div>
+              </article>
+              <article class="badge-card" data-tone="redhat" data-title="Linux Fundamentals" data-sub="Red Hat Academy · Course Attendance">
+                <div class="badge-art"><img src="./assets/badges/redhat-linux.webp" alt="Red Hat Academy Linux Fundamentals badge" width="400" height="400" loading="lazy"></div>
+                <div class="badge-foot"><span>Red Hat Academy</span><span>05</span></div>
+              </article>
+            </div>
+            <div class="badge-info" aria-live="polite">
+              <span class="badge-count"><b>01</b> / 05</span>
+              <h4 class="badge-heading">Networking Basics</h4>
+              <p class="badge-sub">Cisco Networking Academy · Verified</p>
+              <div class="badge-controls">
+                <div class="badge-dots" aria-label="Select badge"></div>
+                <button class="badge-next" type="button" aria-label="Next badge">next →</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="profile-links">
+          <a href="https://github.com/ezManish" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://www.linkedin.com/in/manish-kumar-16a2b932a/" target="_blank" rel="noopener noreferrer">LinkedIn <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://ezmanish.vercel.app/files/Manish-Kumar-Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="certificate" aria-label="Open Source certificate">
+    <button type="button" aria-label="Close certificate" autofocus>×</button>
+    <img src="./assets/open-source.png" width="3200" height="2263" loading="lazy"
+      alt="Manish Kumar’s GirlScript Summer of Code 2026 Top Fifty recognition certificate, rank 36">
+  </dialog>
+  <canvas hidden aria-label="Sketch surface"></canvas>
+  <div class="tools" hidden>
+    <button id="undo">undo</button><button id="clear">clear</button><button id="done">done</button>
+  </div>
+</body>
+</html>

@@ -1,0 +1,195 @@
+#project-preview {
+  overflow: hidden auto;
+  scrollbar-width: none;
+  color: var(--paper);
+  background: transparent;
+}
+#project-preview::backdrop { background: transparent }
+.preview-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #11110f;
+  pointer-events: none;
+}
+#project-preview[data-closing] { pointer-events: none; touch-action: none }
+#project-preview .close { z-index: 1 }
+.case-study {
+  width: min(92vw, 102svh);
+  margin: max(52px, 5svh) auto 10svh;
+}
+.case-study figure > img { position: relative; z-index: 1; width: 100%; object-fit: cover }
+.case-study figcaption { gap: .7em }
+.case-study figcaption > div:last-child { display: flex }
+.case-study .read-project, .screen-picker button {
+  width: auto;
+  font-size: .9rem;
+  color: #bcbcb8;
+  transition: color .22s;
+}
+.case-study .read-project { margin-left: auto; white-space: nowrap }
+.case-study .read-project:hover, .project-links a:hover { color: var(--red) }
+#project-details {
+  padding-top: max(52px, 6svh);
+  outline: none;
+  font-size: clamp(16px, 1.18vw, 22px);
+  line-height: 1.5;
+  font-weight: 420;
+}
+.project-credit { border-top: 1px solid #ffffff38; padding-top: 1.2em; color: #bcbcb8 }
+.project-summary {
+  font: 400 clamp(26px, min(3vw, 4.8svh), 56px)/1.1 'Times New Roman', serif;
+  letter-spacing: -.045em;
+  margin-block: .85em;
+}
+.project-links, .screen-picker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 1.4em;
+}
+.project-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .32em;
+  min-height: 44px;
+  font-weight: 570;
+  transition: color .22s;
+}
+.project-notes { margin: 2.4em 0 0 }
+.project-notes div {
+  border-top: 1px solid #ffffff38;
+  padding: 1.3em 0;
+  display: grid;
+  grid-template-columns: 26% 1fr;
+  gap: 1em;
+}
+.project-notes dt { color: #bcbcb8 }
+.project-notes dd { margin: 0 }
+.project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .85em 1.3em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.project-stack li { display: flex; align-items: center; gap: .5em }
+.project-stack img { width: 1.2em; height: 1.2em; object-fit: contain }
+.project-stack .light-mark { filter: brightness(0) invert(1) }
+
+/* Keep the original captures at their own aspect ratios inside the bezels. */
+.project-stage {
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4/3;
+  margin-top: 2em;
+  background: linear-gradient(135deg, #ffffff50, transparent 55%, #0003), var(--surface);
+}
+.device {
+  position: relative;
+  background: #101011;
+  padding: 1.3cqw;
+  border-radius: 1.7cqw;
+  box-shadow: inset 0 0 0 .2cqw #ffffff40, 0 0 0 .19cqw #49484a, 0 2cqw 4cqw #0003;
+}
+.device a {
+  display: grid;
+  position: relative;
+  place-items: center;
+  background: #0c0c0c;
+  cursor: zoom-in;
+  text-align: center;
+  font-size: clamp(12px, 2.4cqw, 20px);
+}
+.device a[aria-busy] { cursor: progress }
+.device a[aria-busy]:empty::after { content: 'Loading…'; color: #888; font: inherit }
+.device img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; animation: project-fade .28s var(--ease) }
+.device a[hidden] { display: none }
+.policy + a { background: #f4f7fc }
+.policy:not([hidden]) { animation: project-fade .28s var(--ease) }
+.device::before, .device::after { content: ''; position: absolute; left: 50%; translate: -50% 0 }
+.laptop { width: 76%; padding-bottom: 2cqw; border-radius: 1.8cqw 1.8cqw .6cqw .6cqw }
+.laptop > * { aspect-ratio: 16/10 }
+.laptop::before {
+  bottom: -.7cqw;
+  width: 119%;
+  height: 1.9cqw;
+  border-radius: .18cqw .18cqw 3cqw 3cqw / .18cqw .18cqw 1.3cqw 1.3cqw;
+  background: linear-gradient(transparent 35%, #0008), linear-gradient(90deg, #777, #dedede 3%, #a9a9a9 8%, #eee 80%, #aaa 97%, #666);
+  box-shadow: 0 .8cqw .65cqw -.32cqw #0009;
+}
+.laptop::after {
+  width: 17%;
+  height: .65cqw;
+  bottom: .55cqw;
+  border-radius: 0 0 1cqw 1cqw;
+  background: linear-gradient(90deg, #666, #bbb 12%, #ccc 85%, #555);
+}
+.desktop { width: 88%; margin-bottom: 11%; border-radius: 1cqw }
+.desktop a { aspect-ratio: 2.2 }
+.traject-monitor a { aspect-ratio: 16/9; background: #faf8f4 }
+.desktop::before {
+  top: 100%;
+  width: 15%;
+  height: 24%;
+  background: linear-gradient(#333, #a19f9d 60%, #d0cfcd);
+  clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+}
+.desktop::after {
+  top: 123%;
+  width: 28%;
+  height: 1.2cqw;
+  background: linear-gradient(#e4e3e1, #817e7a);
+  border-radius: .4cqw;
+  box-shadow: 0 .6cqw .6cqw #0006;
+}
+.phone {
+  width: 30%;
+  padding: .85cqw;
+  border-radius: 4cqw;
+  box-shadow: 0 0 0 .18cqw #aeadab, 0 0 0 .35cqw #333, 1cqw 2cqw 3cqw #0005;
+}
+.phone a { aspect-ratio: 9/20; overflow: hidden; border-radius: 3.25cqw }
+.phone::before {
+  top: 1.45cqw;
+  width: 1cqw;
+  height: 1cqw;
+  background: #111116;
+  border-radius: 50%;
+}
+.policy {
+  margin: 0;
+  padding: 4cqw;
+  color: #efe7df;
+  background: #1d1c1e;
+  font: 1.9cqw/1.48 monospace;
+  letter-spacing: normal;
+}
+.policy span { color: #bbb2ab }
+.policy b { color: #f8a580; font-weight: inherit }
+.screen-picker { justify-content: center; margin-top: .45em }
+.screen-picker button:is([aria-pressed=true], :hover) { color: white }
+.screen-picker button[aria-pressed=true] { text-decoration: underline; text-underline-offset: .4em }
+@keyframes project-fade { from { opacity: 0 } }
+
+@media (max-width: 700px), (max-height: 570px) {
+  .case-study figcaption { gap: .4em }
+  .case-study figcaption strong { font-size: 1.1rem }
+  .case-study figcaption div button { width: 40px }
+  #project-preview .close { background: #11110f; border-radius: 50%; top: 2px; right: 1px }
+  .project-notes div { grid-template-columns: 1fr; gap: .38em }
+  .screen-picker { column-gap: 1em }
+}
+@media (max-width: 900px) {
+  .caption { flex-wrap: wrap; gap: .2em .6em }
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  .case-study { width: 88svh; margin-top: 4svh }
+}
+@media (max-width: 360px), (max-height: 360px) {
+  .filters { gap: 1em }
+  .case-study figcaption { flex-wrap: wrap }
+}
