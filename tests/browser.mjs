@@ -54,6 +54,7 @@ try {
   assert.equal(await page.locator('.project').count(), 6)
   await click('#open-profile')
   await page.waitForSelector('#profile[open]')
+  assert.equal(await page.evaluate(async () => (await fetch(document.querySelector('.profile-links a[href$=".pdf"]').href)).status), 200)
   assert.deepEqual(errors, [])
   console.log('Unbundled page, character, gallery and About passed')
 
@@ -128,6 +129,7 @@ try {
   assert.equal(await page.locator('#project-preview').evaluate(el => el.scrollTop), modalY)
   await page.keyboard.press('Escape')
   await click('#open-profile')
+  assert.equal(await page.evaluate(async () => (await fetch(document.querySelector('.profile-links a[href$=".pdf"]').href)).status), 200)
   await click('#open-certificate')
   await page.reload()
   assert.equal(await page.locator('dialog[open]').count(), 2)

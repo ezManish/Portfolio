@@ -114,6 +114,8 @@ export function setupDialogs(reduced) {
   if (portrait.complete && portrait.naturalWidth) showPortrait()
   else portrait.addEventListener('load', showPortrait, { once: true })
   const profileDialog = document.querySelector('#profile')
+  const resumeLink = profileDialog.querySelector('.profile-links a[href$="Manish-Kumar-Resume.pdf"]')
+  if (resumeLink) resumeLink.href = new URL('../../assets/Manish-Kumar-Resume.pdf', import.meta.url).href
   connectDialog(document.querySelector('#open-profile'), profileDialog, reduced)
   const certificate = document.querySelector('#certificate')
   const closeCertificate = connectDialog(document.querySelector('#open-certificate'), certificate, reduced)
