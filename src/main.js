@@ -34,10 +34,14 @@ let frame, previous, painted, aim = 0, distance = 0
 let finaleTop, lastScroll, allowFill, releaseAt = 0, lastHeld = -Infinity
 let workIntroPlayed = false, returnToFinale = false, autoTarget = null
 let returningHome = false, returningToFinale = false, returnRunId = 0, returnAnims = [], enterLockY = 0
-let contactTail = 0
+let contactTail = 0, viewportW = innerWidth, viewportH = innerHeight, wasPinned = false
 
 const scrollBlocked = () => reduced.matches || returningHome || workIntro.isActive()
-const navScroll = createNavScroll(scrollBlocked, () => { autoTarget = null })
+const navScroll = createNavScroll(scrollBlocked, () => {
+  autoTarget = null
+  lastScroll = scrollY
+  wasPinned = layout ? scrollY >= layout.contact - 2 : false
+})
 const workScroll = createWorkScroll(scrollBlocked)
 
 function resetStage() {
@@ -71,7 +75,10 @@ function measure() {
 }
 
 function syncScroll() {
+  viewportW = innerWidth
+  viewportH = innerHeight
   lastScroll = scrollY
+  wasPinned = layout ? scrollY >= layout.contact - 2 : false
   previous = undefined
   painted = undefined
   render(performance.now())
@@ -315,27 +322,17 @@ function enterWork(fromFinale = false) {
   })
 }
 
-// Explicit Contact navigation owns the page scroll until another route is chosen.
-// Ordinary scrolling into the footer remains reversible.
-let contactLocked = false
-function lockContact(locked) {
-  contactLocked = locked
-  document.documentElement.classList.toggle('contact-locked', locked)
-  $('main').inert = locked
-}
-
 function clearAutoTarget() {
   if (autoTarget !== null && !navScroll.active()) window.scrollTo({ top: scrollY, behavior: 'instant' })
+  if (autoTarget !== null && scrollY < workTop - 1) workIntroPlayed = false
   autoTarget = null
   navScroll.stop()
 }
 window.addEventListener('wheel', event => {
-  if (contactLocked) return
   clearAutoTarget()
   workScroll.wheel(event, workTop)
 }, { passive: false })
 function interruptScroll() {
-  if (contactLocked) return
   clearAutoTarget()
   workScroll.stop()
 }
@@ -346,6 +343,7 @@ window.addEventListener('keydown', event => {
 })
 
 window.addEventListener('scroll', () => {
+  if (innerWidth !== viewportW || innerHeight !== viewportH) return
   workScroll.sync()
   // Discard the arrival gesture, including its momentum, before counting new scroll.
   if (!reduced.matches && !returningHome) {
@@ -410,13 +408,13 @@ window.addEventListener('scroll', () => {
     }
   }
   if (reduced.matches) lastScroll = scrollY
+  wasPinned = layout ? scrollY >= layout.contact - 2 : false
   if (frame) return
   previous = undefined
   frame = requestAnimationFrame(render)
 }, { passive: true })
 
 function navigate(hash, fromFinale) {
-  lockContact(hash === '#contact')
   clearAutoTarget()
   if (hash === '#work' && (scrollY < workTop - 1 || returningHome || workIntro.isActive())) return enterWork(fromFinale)
   if (hash === '#home' && returningHome && returningToFinale) cancelReturnHome()
@@ -430,7 +428,7 @@ function navigate(hash, fromFinale) {
   lastHeld = -Infinity
   if (top >= workTop) {
     allowFill = true
-    workIntroPlayed = true
+    workIntroPlayed = scrollY >= workTop
     if (hash === '#contact' && scrollY < finaleTop - 1) returnToFinale = false
   } else if (top < finaleTop - 1) {
     allowFill = false
@@ -513,7 +511,6 @@ function save(final = false) {
   const state = {
     key: history.state?.portfolio?.key ?? crypto.randomUUID?.() ?? String(Math.random()),
     hash: location.hash,
-    contactLocked,
     position: positionAt(intendedY(), layout),
     returnToFinale,
     ...gallery.snapshot(),
@@ -542,7 +539,6 @@ function restore() {
   const idAtRestore = ++restoreId
   const state = loadEntry()
   restoring = true
-  lockContact(location.hash === '#contact' && (state?.contactLocked ?? !state))
   root.classList.add('restoring')
   stopTransitions()
   sketch.close()
@@ -550,7 +546,7 @@ function restore() {
   gallery.filter(state?.category)
   measure()
   layout = landmarks()
-  const y = state && !contactLocked ? resolvePosition(state.position, layout) : routes()[location.hash] ?? 0
+  const y = state ? resolvePosition(state.position, layout) : routes()[location.hash] ?? 0
   place(y, state?.returnToFinale)
   if (state) {
     if (state.sketch) sketch.open(state.sketch)
@@ -578,8 +574,10 @@ function restore() {
 }
 
 function reflow() {
+  viewportW = innerWidth
+  viewportH = innerHeight
   // The browser can clamp scrollY to the new document height before resize.
-  const pinned = contactLocked || (lastScroll >= layout.contact - 1 && autoTarget === null && !returningHome && !workIntro.isActive())
+  const pinned = wasPinned && autoTarget === null && !returningHome && !workIntro.isActive()
   const position = positionAt(pinned ? layout.contact : intendedY(), layout)
   const fromFinale = returnToFinale
   stopTransitions()
@@ -622,7 +620,7 @@ for (const selector of ['#open-profile', '#pencil']) {
 contactEl.addEventListener('focusin', () => {
   if (!contactEl.classList.contains('arrived')) {
     stopTransitions()
-    place(contactLocked ? contactScrollTop : contactTop - headerHeight, returnToFinale)
+    place(contactTop - headerHeight, returnToFinale)
   }
 })
 restore()

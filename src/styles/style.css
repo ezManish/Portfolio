@@ -25,7 +25,6 @@
   font: 500 clamp(16px,1.35vw,24px)/1.25 "DM Sans Variable", Arial, sans-serif;
   letter-spacing: -.035em;
 }
-:root.contact-locked { overflow: hidden; overscroll-behavior: none }
 :root::-webkit-scrollbar { display: none }
 * { box-sizing: border-box }
 body, figure, h1, h2, p { margin: 0 }

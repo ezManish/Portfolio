@@ -34,7 +34,8 @@ try {
   const atHome = () => page.waitForFunction(() => scrollY === 0 &&
     !document.querySelector('.returning, .work-entering, .home-returning, #work-intro:not([hidden])'))
   const atContact = () => page.waitForFunction(() =>
-    document.querySelector('main').inert && Math.abs(scrollY + innerHeight - document.documentElement.scrollHeight) < 1 &&
+    document.querySelector('#contact.arrived') &&
+    Math.abs(scrollY + innerHeight - document.documentElement.scrollHeight) < 2 &&
     getComputedStyle(document.querySelector('#compose')).opacity === '1')
   const work = 'nav a[href="#work"]'
   const contact = 'nav a[href="#contact"]'
@@ -146,15 +147,20 @@ try {
   for (const [width, height] of [[320,568],[390,844],[844,390],[768,1024],[1440,900]]) {
     await page.setViewportSize({ width, height })
     await atContact()
-    await page.mouse.wheel(0, -600)
-    await page.keyboard.press('PageUp')
-    await page.waitForTimeout(250)
+    await page.waitForTimeout(150)
     assert.ok(await page.evaluate(() => {
       const form = document.querySelector('#compose').getBoundingClientRect()
-      return form.top >= document.querySelector('header').offsetHeight - 1 && form.bottom <= innerHeight &&
-        document.documentElement.scrollWidth <= innerWidth && scrollY + innerHeight === document.documentElement.scrollHeight
-    }), 'Contact layout or lock failed at ' + width)
+      return !document.querySelector('main').inert &&
+        form.top >= document.querySelector('header').offsetHeight - 1 && form.bottom <= innerHeight &&
+        document.documentElement.scrollWidth <= innerWidth &&
+        Math.abs(scrollY + innerHeight - document.documentElement.scrollHeight) < 2
+    }), 'Contact layout failed at ' + width)
   }
+  const contactY = await page.evaluate(() => scrollY)
+  await page.mouse.wheel(0, -600)
+  await page.waitForFunction(y => scrollY < y - 100, contactY)
+  await click(contact)
+  await atContact()
   await click('#compose button')
   assert.equal(deliveries, 0)
   await page.fill('#compose [name=name]', 'Test User')
