@@ -60,6 +60,7 @@
       </button>
     </div>
   </header>
+  <div class="page">
   <main>
     <section id="home" aria-label="Introduction">
       <div class="stage">
@@ -193,6 +194,7 @@
       </div>
     </div>
   </footer>
+  </div>
   <dialog id="project-preview" aria-labelledby="project-title">
     <div class="preview-backdrop" aria-hidden="true"></div>
     <button class="close" aria-label="Close preview" autofocus>×</button>
@@ -201,8 +203,11 @@
         <img alt="">
         <figcaption>
           <div aria-live="polite"><strong id="project-title"></strong><span></span></div>
-          <button class="read-project" aria-controls="project-details">details ↓</button>
-          <div><button class="prev-project" aria-label="Previous project">←</button><button class="next-project" aria-label="Next project">→</button></div>
+          <div class="project-controls">
+            <button class="read-project" aria-controls="project-details">details ↓</button>
+            <button class="prev-project" aria-label="Previous project">←</button>
+            <button class="next-project" aria-label="Next project">→</button>
+          </div>
         </figcaption>
       </figure>
       <div id="project-details" tabindex="-1"></div>

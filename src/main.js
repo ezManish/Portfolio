@@ -19,6 +19,7 @@ const mobile = matchMedia('(max-width: 700px), (pointer: coarse)')
 const walk = makeCharacter($('#character'), reduced)
 const sketch = setupSketch()
 const track = $('.track')
+const page = $('.page')
 const profile = $('#profile')
 const workSection = $('#work')
 const stageEl = track.parentElement
@@ -90,7 +91,8 @@ function measure() {
   span = Math.round(travel * pace)
   // Stop just below the fill threshold to account for fractional scroll pixels.
   finaleTop = Math.floor(layout.centeredAt * span / travel) - 1
-  $('#home').style.height = reduced.matches ? '' : 'calc(100svh + ' + span + 'px)'
+  page.style.setProperty('--story-span', span + 'px')
+  $('#home').style.height = reduced.matches ? '' : 'calc(100svh + var(--story-span))'
   aboutTop = reduced.matches ? docTop($('#about')) : Math.round($('#about').offsetLeft * span / travel)
   measureSections()
 }
@@ -114,13 +116,13 @@ function render(now) {
   frame = 0
   if (returningHome || (workIntro.isActive() && !workIntro.isLeaving())) return
   // Keep the stage in place even if a frame runs before the fling's scroll event.
-  const pinStory = mobile.matches && !reduced.matches && !workIntroPlayed &&
+  const pinStory = !reduced.matches && !workIntroPlayed &&
     autoTarget !== contactScrollTop && !workIntro.isActive()
-  if (pinStory && scrollY > span && stageEl.classList.contains('pinned')) {
+  if (pinStory && scrollY > span && page.classList.contains('pinned')) {
     window.scrollTo({ top: span, behavior: 'instant' })
     lastScroll = span
   }
-  stageEl.classList.toggle('pinned', pinStory && scrollY <= span + 1)
+  page.classList.toggle('pinned', pinStory && scrollY <= span + 1)
   const target = offset()
   // Two-stage critically smooth follow-through so discrete wheel ticks draw continuously
   // and gently glide a little further after the user pauses scrolling.
@@ -310,7 +312,7 @@ function resetWorkScroll() {
 }
 
 function jumpToWork() {
-  stageEl.classList.remove('pinned')
+  page.classList.remove('pinned')
   resetWorkScroll()
   window.scrollTo({ top: workTop, behavior: 'instant' })
   syncScroll()
@@ -470,6 +472,7 @@ function navigate(hash, fromFinale) {
   releaseAt = 0
   lastHeld = -Infinity
   if (top >= workTop) {
+    page.classList.remove('pinned')
     allowFill = true
     workIntroPlayed = scrollY >= workTop
     if (hash === '#contact' && scrollY < finaleTop - 1) returnToFinale = false
@@ -569,6 +572,7 @@ function scheduleSave() {
 }
 
 function place(y, fromFinale) {
+  page.classList.remove('pinned')
   window.scrollTo({ top: y, behavior: 'instant' })
   workIntroPlayed = scrollY >= workTop - 1
   returnToFinale = workIntroPlayed && Boolean(fromFinale)
@@ -675,7 +679,7 @@ let resizeFrame
 // svh-based story. Preserve its animation state and refresh the dynamic footer.
 function toolbarResize() {
   return !reduced.matches && innerWidth === viewportW && navigator.maxTouchPoints > 0 &&
-    (returningHome || workIntro.isActive() || ((scrollY < workTop || stageEl.classList.contains('pinned')) &&
+    (returningHome || workIntro.isActive() || ((scrollY < workTop || page.classList.contains('pinned')) &&
       track.offsetHeight === stageHeight))
 }
 window.addEventListener('resize', () => {

@@ -19,15 +19,21 @@
 }
 .case-study figure > img { position: relative; z-index: 1; width: 100%; object-fit: cover }
 .case-study figure > .previous-preview { position: absolute; inset: 0 auto auto 0; pointer-events: none }
-.case-study figcaption { gap: .7em }
-.case-study figcaption > div:last-child { display: flex }
+.case-study figcaption { gap: .7em; overflow-wrap: anywhere }
+.project-controls { display: flex; flex: none; align-items: center; align-self: flex-start }
+.project-controls button { display: grid; place-items: center; line-height: 1 }
 .case-study .read-project, .screen-picker button {
   width: auto;
   font-size: .9rem;
   color: #bcbcb8;
   transition: color .22s;
 }
-.case-study .read-project { margin-left: auto; white-space: nowrap }
+.case-study .read-project {
+  margin-right: .7rem;
+  white-space: nowrap;
+  /* Match the lower visual center of the larger arrow glyphs. */
+  padding-top: .36em;
+}
 .case-study .read-project:hover, .project-links a:hover { color: var(--red) }
 #project-details {
   padding-top: max(52px, 6svh);
@@ -177,6 +183,7 @@
 
 @media (max-width: 700px), (max-height: 570px) {
   .case-study figcaption { gap: .4em }
+  .case-study .read-project { margin-right: .4rem }
   .case-study figcaption strong { font-size: 1.1rem }
   .case-study figcaption div button { width: 40px }
   #project-preview .close { background: #11110f; border-radius: 50%; top: 2px; right: 1px }
@@ -191,5 +198,4 @@
 }
 @media (max-width: 360px), (max-height: 360px) {
   .filters { gap: 1em }
-  .case-study figcaption { flex-wrap: wrap }
 }

@@ -3,10 +3,12 @@ body.home-returning { overflow: hidden }
 .stage { position: sticky; top: 0; height: 100svh; overflow: clip }
 /* A compositor fling can pass the sticky boundary before the scroll event.
    Cover the dynamic viewport without resizing the artwork as toolbars move. */
-.stage.pinned:not(.returning) {
+.page.pinned { max-height: calc(var(--story-span) + 100dvh); overflow: clip }
+:root:has(.page.pinned) { overscroll-behavior-y: none }
+.page.pinned .stage:not(.returning) {
   position: fixed; inset: 0; height: 100dvh; z-index: 2; background: var(--paper);
 }
-.stage.pinned:not(.returning) .track { height: 100svh }
+.page.pinned .stage:not(.returning) .track { height: 100svh }
 .stage.returning { position: fixed; z-index: 5; inset: 0; height: 100vh; height: 100dvh; background: var(--paper); touch-action: none; will-change: transform }
 .track { display: flex; position: relative; height: 100%; will-change: transform }
 .intro { position: relative; flex: 0 0 100% }

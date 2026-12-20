@@ -63,7 +63,8 @@ export function createContact(contactEl, workGallery, reduced) {
     const contactTail = contactFrame.offsetHeight * .42
     drawContact(contactScene)
     contactEl.classList.toggle('short-screen', contactFrame.offsetHeight > innerHeight - headerHeight + 1)
-    contactScrollTop = Math.max(workTop, document.documentElement.scrollHeight - innerHeight)
+    // The story temporarily clips the document before the footer.
+    contactScrollTop = Math.max(workTop, contactTop + contactEl.offsetHeight - innerHeight)
     contactEl.style.scrollMarginTop = Math.min(0, contactTop - contactScrollTop) + 'px'
     return { contactTop, contactScrollTop, contactTail }
   }

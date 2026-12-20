@@ -53,7 +53,8 @@ try {
       for (const direction of [1, -1]) {
         const samples = paths.map(() => new Set())
         const deadline = performance.now() + 15000
-        scrollTo(0, direction > 0 ? span : 0)
+        scrollTo(0, direction > 0 ? span + innerHeight * 2 : 0)
+        if (scrollY > span + 1) throw new Error('Scroll passed the sketch before the Work transition')
         do {
           await frame()
           if (performance.now() > deadline) throw new Error('Sketch did not reach its destination')
@@ -304,6 +305,10 @@ try {
       scrollBy(0, innerHeight * 2)
       // Check before the scroll event can correct native overshoot.
       const stage = document.querySelector('.stage')
+      const limit = document.querySelector('#work').offsetTop - stage.querySelector('.track').offsetHeight
+      if (scrollY > limit + 1 || document.documentElement.scrollHeight > limit + innerHeight + 1) {
+        throw new Error('Mobile scroll range extended beyond the sketch')
+      }
       const bottom = document.elementFromPoint(innerWidth / 2, innerHeight - 2)
       if (!stage.contains(bottom) || stage.getBoundingClientRect().top !== 0) {
         throw new Error('Work showed through the mobile sketch during a fling')
