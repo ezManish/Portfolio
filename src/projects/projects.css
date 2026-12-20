@@ -1,5 +1,7 @@
 #project-preview {
   overflow: hidden auto;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
   scrollbar-width: none;
   color: var(--paper);
   background: transparent;

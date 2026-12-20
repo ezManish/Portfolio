@@ -17,6 +17,7 @@ export function setupGallery(reduced, onLayout, onChange) {
   const filters = document.querySelector('.filters')
   let visible, category
   let current, displayed, previewRequest = 0
+  let pendingDetails = false
   let transition = Promise.resolve()
   let activeAnimations = [], hiddenCover = null, closing = false, runToken = 0
 
@@ -114,6 +115,8 @@ export function setupGallery(reduced, onLayout, onChange) {
 
   function close() {
     if (!dialog.open || closing) return
+    pendingDetails = false
+    dialog.scrollTo({ top: dialog.scrollTop, behavior: 'instant' })
     if (reduced.matches) {
       dialog.close()
       return
@@ -200,11 +203,6 @@ export function setupGallery(reduced, onLayout, onChange) {
     const token = runToken
     const copy = [title.parentElement, details]
     const outgoing = preview
-    // Keep the arrows under the pointer when the user scrolled to them.
-    // Keyboard navigation from deep in a case study returns to the cover.
-    if (figcaption.getBoundingClientRect().bottom <= 0) {
-      dialog.scrollTo({ top: 0, behavior: 'smooth' })
-    }
     // Keep the painted image on top of the decoded replacement. Only the
     // upper layer fades, so the background never shows through the covers.
     outgoing.className = 'previous-preview'
@@ -238,6 +236,7 @@ export function setupGallery(reduced, onLayout, onChange) {
 
   async function show(index, sourceButton) {
     if (closing && dialog.open) return
+    pendingDetails = false
     const request = ++previewRequest
     const wasOpen = dialog.open
     const isRestoring = 'restored' in dialog.dataset || document.documentElement.classList.contains('restoring')
@@ -248,6 +247,8 @@ export function setupGallery(reduced, onLayout, onChange) {
 
     const item = visible[current]
     if (wasOpen && !reduced.matches) {
+      // Stop the previous project's Details scroll before loading a new cover.
+      dialog.scrollTo({ top: dialog.scrollTop, behavior: 'instant' })
       dialog.setAttribute('aria-busy', 'true')
       const next = new Image()
       next.src = item.src
@@ -259,10 +260,15 @@ export function setupGallery(reduced, onLayout, onChange) {
       await Promise.all([ready, transition])
       if (request !== previewRequest || !dialog.open || closing) return
       if (displayed !== item || !preview.naturalWidth) {
+        if (figcaption.getBoundingClientRect().top < 0) {
+          dialog.scrollTo({ top: 0, behavior: 'instant' })
+        }
         transition = crossfade(item, next)
         await transition
       }
-      if (request === previewRequest) dialog.removeAttribute('aria-busy')
+      if (request !== previewRequest || !dialog.open || closing) return
+      dialog.removeAttribute('aria-busy')
+      if (pendingDetails) readDetails()
       return
     }
     ++runToken
@@ -292,10 +298,14 @@ export function setupGallery(reduced, onLayout, onChange) {
   }
   closeButton.onclick = close
   dialog.onclick = e => { if (e.target === dialog) close() }
-  dialog.querySelector('.read-project').onclick = () => {
+  function readDetails() {
+    if (closing || !dialog.open) return
+    pendingDetails = dialog.hasAttribute('aria-busy')
+    if (pendingDetails) return
     details.focus({ preventScroll: true })
     dialog.scrollTo({ top: details.offsetTop, behavior: reduced.matches ? 'instant' : 'smooth' })
   }
+  dialog.querySelector('.read-project').onclick = readDetails
   dialog.querySelector('.prev-project').onclick = () => { if (!closing) show(current - 1) }
   dialog.querySelector('.next-project').onclick = () => { if (!closing) show(current + 1) }
   dialog.onkeydown = e => {
