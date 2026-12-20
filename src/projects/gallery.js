@@ -6,7 +6,8 @@ export function setupGallery(reduced, onLayout, onChange) {
   const backdrop = dialog.querySelector('.preview-backdrop')
   const closeButton = dialog.querySelector('.close')
   const article = dialog.querySelector('.case-study')
-  const preview = dialog.querySelector('figure img')
+  const figure = dialog.querySelector('figure')
+  let preview = figure.querySelector('img')
   const figcaption = dialog.querySelector('figcaption')
   const title = dialog.querySelector('figcaption strong')
   const discipline = dialog.querySelector('figcaption span')
@@ -14,8 +15,9 @@ export function setupGallery(reduced, onLayout, onChange) {
   const count = document.querySelector('#selected sup')
   const grid = document.querySelector('.gallery')
   const filters = document.querySelector('.filters')
-  let visible = projects, category
+  let visible, category
   let current, displayed, previewRequest = 0
+  let transition = Promise.resolve()
   let activeAnimations = [], hiddenCover = null, closing = false, runToken = 0
 
   function setHiddenCover(cover) {
@@ -35,7 +37,6 @@ export function setupGallery(reduced, onLayout, onChange) {
 
   function trackAnim(anim) {
     activeAnimations.push(anim)
-    return anim
   }
 
   function visibleCoverMetrics(cover) {
@@ -106,7 +107,7 @@ export function setupGallery(reduced, onLayout, onChange) {
       }))
     }
 
-    Promise.all(activeAnimations.map(anim => anim.finished.catch(() => {}))).then(() => {
+    transition = Promise.all(activeAnimations.map(anim => anim.finished.catch(() => {}))).then(() => {
       if (token === runToken && !closing) clearTransition({ cancel: false })
     })
   }
@@ -119,6 +120,7 @@ export function setupGallery(reduced, onLayout, onChange) {
     }
     const token = ++runToken
     previewRequest++
+    dialog.querySelector('.previous-preview')?.remove()
     // Sample live mid-animation geometry before cancelling active open keyframes.
     const livePreview = preview.getBoundingClientRect()
     const livePreviewRadius = parseFloat(getComputedStyle(preview).borderTopLeftRadius) || 0
@@ -132,7 +134,8 @@ export function setupGallery(reduced, onLayout, onChange) {
     closing = true
     dialog.dataset.closing = ''
 
-    const targetCover = grid.children[current]?.querySelector('.cover')
+    // A navigation request may still be decoding when the preview closes.
+    const targetCover = grid.children[visible.indexOf(displayed)]?.querySelector('.cover')
     const target = visibleCoverMetrics(targetCover)
     const restPreview = preview.getBoundingClientRect()
     const previewInView = restPreview.width > 0 && restPreview.height > 0 &&
@@ -184,6 +187,55 @@ export function setupGallery(reduced, onLayout, onChange) {
     })
   }
 
+  function updateProject(item) {
+    displayed = item
+    preview.alt = item.alt
+    title.textContent = item.name
+    discipline.textContent = item.discipline
+    renderDetails(details, item)
+    onChange()
+  }
+
+  async function crossfade(item, next) {
+    const token = runToken
+    const copy = [title.parentElement, details]
+    const outgoing = preview
+    // Keep the arrows under the pointer when the user scrolled to them.
+    // Keyboard navigation from deep in a case study returns to the cover.
+    if (figcaption.getBoundingClientRect().bottom <= 0) {
+      dialog.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+    // Keep the painted image on top of the decoded replacement. Only the
+    // upper layer fades, so the background never shows through the covers.
+    outgoing.className = 'previous-preview'
+    outgoing.alt = ''
+    outgoing.before(next)
+    preview = next
+    const fade = outgoing.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: 400, easing: 'ease-in-out', fill: 'forwards'
+    })
+    const hide = copy.map(el => el.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: 140, easing: 'ease-in', fill: 'forwards'
+    }))
+    activeAnimations = [fade, ...hide]
+    try {
+      await Promise.all(hide.map(anim => anim.finished))
+      if (token !== runToken || !dialog.open) return
+      updateProject(item)
+      hide.forEach(anim => anim.cancel())
+      const reveal = copy.map(el => el.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: 260, easing: 'ease-out'
+      }))
+      activeAnimations = [fade, ...reveal]
+      await Promise.all(activeAnimations.map(anim => anim.finished))
+    } catch (error) {
+      if (error.name !== 'AbortError') throw error
+    } finally {
+      outgoing.remove()
+      if (token === runToken) activeAnimations = []
+    }
+  }
+
   async function show(index, sourceButton) {
     if (closing && dialog.open) return
     const request = ++previewRequest
@@ -194,47 +246,34 @@ export function setupGallery(reduced, onLayout, onChange) {
       ? (sourceButton || grid.children[current])?.querySelector('.cover')
       : null
 
-    ++runToken
-    clearTransition()
     const item = visible[current]
-    if (wasOpen && displayed === item && preview.naturalWidth) {
-      dialog.removeAttribute('aria-busy')
-      return
-    }
     if (wasOpen && !reduced.matches) {
       dialog.setAttribute('aria-busy', 'true')
       const next = new Image()
       next.src = item.src
-      try { await next.decode() } catch {
-        // A failed cover must not make the case study unreachable.
-      }
-      if (request !== previewRequest || !dialog.open || closing) return
-      dialog.querySelector('.previous-preview')?.remove()
-      const outgoing = preview.cloneNode()
-      outgoing.alt = ''
-      outgoing.className = 'previous-preview'
-      preview.after(outgoing)
-      const fade = outgoing.animate([{ opacity: 1 }, { opacity: 0 }], {
-        duration: 220, easing: 'ease-out', fill: 'forwards'
+      // Rapid presses advance the requested index without tearing down an
+      // in-flight transition. Only the latest request can start the next one.
+      const ready = next.decode ? next.decode().catch(() => {}) : new Promise(resolve => {
+        next.onload = next.onerror = resolve
       })
-      fade.onfinish = () => outgoing.remove()
+      await Promise.all([ready, transition])
+      if (request !== previewRequest || !dialog.open || closing) return
+      if (displayed !== item || !preview.naturalWidth) {
+        transition = crossfade(item, next)
+        await transition
+      }
+      if (request === previewRequest) dialog.removeAttribute('aria-busy')
+      return
     }
+    ++runToken
+    clearTransition()
     dialog.removeAttribute('aria-busy')
-    displayed = item
     preview.decoding = 'sync'
     preview.src = item.src
-    preview.alt = item.alt
-    title.textContent = item.name
-    discipline.textContent = item.discipline
-    renderDetails(details, item)
-    if (!wasOpen) {
-      dialog.showModal()
-      dialog.scrollTo({ top: 0, behavior: 'instant' })
-      if (!reduced.matches && !isRestoring) animateOpen(sourceCover)
-    } else {
-      dialog.scrollTo({ top: 0, behavior: 'instant' })
-    }
-    onChange()
+    updateProject(item)
+    if (!wasOpen) dialog.showModal()
+    dialog.scrollTo({ top: 0, behavior: 'instant' })
+    if (!wasOpen && !reduced.matches && !isRestoring) animateOpen(sourceCover)
   }
 
   dialog.onclose = () => {
@@ -269,9 +308,9 @@ export function setupGallery(reduced, onLayout, onChange) {
   }
 
   let swipeStart
-  preview.ontouchstart = e => { swipeStart = !closing && e.touches.length === 1 ? e.touches[0] : null }
-  preview.ontouchcancel = () => { swipeStart = null }
-  preview.ontouchend = e => {
+  figure.ontouchstart = e => { swipeStart = e.target === preview && !closing && e.touches.length === 1 ? e.touches[0] : null }
+  figure.ontouchcancel = () => { swipeStart = null }
+  figure.ontouchend = e => {
     if (!swipeStart || closing) return
     const end = e.changedTouches[0]
     const delta = swipeStart.clientX - end.clientX
@@ -309,7 +348,6 @@ export function setupGallery(reduced, onLayout, onChange) {
     render(choice.textContent.trim())
     onLayout(true)
   }
-  render('all')
   return {
     filter(value = 'all') {
       if (category !== value) render(value)

@@ -248,7 +248,12 @@ export function renderDetails(container, item) {
     const image = new Image()
     image.alt = `${item.name} — ${label}, open full-size capture`
     image.src = url
-    const decoded = await image.decode().then(() => true, () => false)
+    const decoded = image.decode
+      ? await image.decode().then(() => true, () => false)
+      : await new Promise(resolve => {
+          image.onload = () => resolve(true)
+          image.onerror = () => resolve(false)
+        })
     if (!display.isConnected || id !== request) return
     display.removeAttribute('aria-busy')
     if (example) example.hidden = true

@@ -22,7 +22,8 @@ export function createStory(track) {
   let width, end, staticView, strokes, reveals, contact, touchAt, centeredAt, fillDistance
   let lastCamera, drawing = 0, caption = 0, fill = 0
 
-  function measure(viewWidth, reduced) {
+  let phases
+  function measure(viewWidth, reduced, mobile) {
     width = viewWidth
     staticView = reduced
     end = finale.offsetLeft
@@ -39,9 +40,10 @@ export function createStory(track) {
     const tipX = (diagram.left - diagram.width * architecture.lead - panel.left) * 1000 / width
     const tipY = (diagram.top - panel.top + diagram.height * architecture.inlet) * 600 / panel.height
     const ratio = scenes[1].offsetWidth / width
-    const timeline = journey.offsetWidth / width
-    const seam = journey.offsetLeft + journey.offsetWidth
-    const gap = (end - seam) * 1000 / width
+    // Fractional mobile widths must match the rendered SVGs at the seam.
+    const timelineBox = journey.getBoundingClientRect()
+    const timeline = timelineBox.width / panel.width
+    const gap = (panel.left - timelineBox.right) * 1000 / panel.width
     touchAt = end - width * .49
     contact = touchAt + width * .52
     cameraEnd = contact + width * .7
@@ -96,6 +98,24 @@ export function createStory(track) {
       const line = penStroke(shapes[i], scene.offsetWidth / 1000, panel.height / 600)
       strokes.push({ path: paths[i], line, from: strokes.at(-1)?.to ?? 0, to })
     })
+    // Divide one continuous pen movement by the rendered arc lengths.
+    // A steep portrait bend needs more travel than its horizontal span.
+    const timelineStroke = strokes.at(-2)
+    const bend = strokes.at(-1)
+    const fraction = timelineStroke.line.total / (timelineStroke.line.total + bend.line.total)
+    timelineStroke.to = bend.from = timelineStroke.from + (bend.to - timelineStroke.from) * fraction
+
+    // Minimum traversal times for a fling. Slow input follows the scroll
+    // directly. Longer ink loops need more frames than a straight line.
+    phases = strokes.map(({ from, to, line }) => {
+      const duration = Math.max(220 * (to - from), 160 * line.total) / width
+      return { from, to, forward: duration, backward: duration }
+    })
+    phases.push(
+      { from: touchAt, to: contact, forward: mobile ? 200 : 1140, backward: 200 },
+      { from: contact, to: cameraEnd, forward: mobile ? 420 : 4560, backward: 260 },
+      { from: cameraEnd, to: centeredAt, forward: mobile ? 420 : 2900, backward: 240 }
+    )
     milestones.forEach((item, i) => {
       const t = (i + .5) / milestones.length
       item.style.left = t * 100 + '%'
@@ -107,21 +127,35 @@ export function createStory(track) {
       return { node, start: entry - width * (marker ? .72 : .97), duration: width * (marker ? .1 : .21) }
     })
     // Leave a little room for the last wheel tick before the sticky stage releases.
-    return { centeredAt, travel: centeredAt + fillDistance + width * .12 }
+    const travel = centeredAt + fillDistance + width * .12
+    phases.push({ from: centeredAt, to: travel, forward: 120, backward: 120 })
+    return { centeredAt, travel }
   }
 
-  function positionScenes(camera, dt, reset) {
-    if (reset || camera !== lastCamera) {
-      track.style.transform = staticView ? 'none' : 'translate3d(' + -camera + 'px,0,0)'
+  // Spend the frame's time across any seams we cross. The camera, ink and
+  // pulse all sample this same distance, even on a mid-stroke reversal.
+  function advance(from, target, elapsed) {
+    const forward = target > from
+    let remaining = Math.min(elapsed, 28)
+    for (let i = 0; i < phases.length; i++) {
+      const phase = phases[forward ? i : phases.length - i - 1]
+      const boundary = forward ? phase.to : phase.from
+      if (forward ? from >= boundary : from <= boundary) continue
+      const speed = (phase.to - phase.from) / (forward ? phase.forward : phase.backward)
+      const end = forward ? Math.min(target, boundary) : Math.max(target, boundary)
+      const time = Math.abs(end - from) / speed
+      if (time > remaining) return from + (forward ? 1 : -1) * speed * remaining
+      if (end === target) return target
+      remaining -= time
+      from = end
     }
-    let retracting = false
+    return target
+  }
+
+  function positionScenes(camera) {
+    track.style.transform = staticView ? 'none' : 'translate3d(' + -camera + 'px,0,0)'
     for (const stroke of strokes) {
-      let t = staticView ? 1 : clamp((camera - stroke.from) / (stroke.to - stroke.from))
-      if (!reset && stroke === strokes.at(-1) && t < stroke.progress) {
-        const next = drawing > 0 ? 1 : Math.max(t, stroke.progress - dt / 430)
-        retracting = next > t
-        t = next
-      }
+      const t = staticView ? 1 : clamp((camera - stroke.from) / (stroke.to - stroke.from))
       if (t === stroke.progress) continue
       stroke.progress = t
       // Let the viewport move ahead of the pen before tracing the first loops.
@@ -134,10 +168,8 @@ export function createStory(track) {
       item.progress = t
       item.node.style.setProperty('--enter', t)
     }
-    return retracting
   }
 
-  let retracting = false
   function paint(distance, elapsed, reset) {
     const dt = Math.min(elapsed, 48)
     const previousDrawing = drawing
@@ -147,30 +179,20 @@ export function createStory(track) {
     // Use the same scroll positions in both directions, limiting fast wheel bursts.
     const connector = clamp((distance - touchAt) / (contact - touchAt))
     const assembly = clamp((distance - contact) / (cameraEnd - contact))
-    const targetDrawing = staticView ? 1 : (connector + 4 * assembly) / 5
-    if (reset || staticView) drawing = targetDrawing
-    else if (drawing < targetDrawing) drawing = Math.min(targetDrawing, drawing + dt / 5700)
-    else if (flow === 0) {
-      const retreat = drawing > .2 ? dt / 1100 : dt / 4500
-      drawing = Math.max(targetDrawing, drawing - retreat)
-    }
+    drawing = staticView ? 1 : (connector + 4 * assembly) / 5
 
     // Keep the journey stroke attached until the last part of the pulse retracts.
     const travel = cameraEnd - touchAt
     const remaining = clamp((cameraEnd - distance) / travel)
     const camera = distance < touchAt ? distance : end - (end - touchAt) * remaining ** (travel / (end - touchAt))
     const centered = staticView || end - camera < .5
-    if (reset || camera !== lastCamera || retracting) {
-      retracting = positionScenes(camera, dt, reset)
+    if (reset || camera !== lastCamera) {
+      positionScenes(camera)
       lastCamera = camera
     }
 
     // The scroll controller holds a few fractional pixels short of centeredAt.
-    const targetFlow = staticView ? 1 : clamp((distance - cameraEnd) / (centeredAt - cameraEnd - 4))
-    const maxChange = dt / (targetFlow < flow ? 720 : 2900)
-    if (drawing < 1) flow = 0
-    else if (reset) flow = targetFlow
-    else flow += Math.max(-maxChange, Math.min(maxChange, targetFlow - flow))
+    flow = staticView ? 1 : clamp((distance - cameraEnd) / (centeredAt - cameraEnd - 4))
     if (reset || drawing !== previousDrawing || flow !== previousFlow) {
       if (reset || Math.min(drawing, previousDrawing) < .4) {
         journey.style.setProperty('--thread', staticView ? 1 : 1 - ease(clamp(drawing / .4)))
@@ -193,10 +215,9 @@ export function createStory(track) {
     fill = reset || !complete ? targetFill : fill + Math.max(-step, Math.min(step, targetFill - fill))
     if (reset || fill !== previousFill) workButton.style.setProperty('--fill', fill * 100 + '%')
     const filled = !reset && previousFill < 1 && fill === 1
-    const animating = retracting || drawing !== targetDrawing ||
-      flow !== targetFlow || caption !== Number(ready) || fill !== targetFill
+    const animating = caption !== Number(ready) || fill !== targetFill
     return { animating, complete, filled }
   }
 
-  return { measure, paint }
+  return { measure, advance, paint }
 }

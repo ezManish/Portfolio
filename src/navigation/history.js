@@ -4,12 +4,13 @@ export function loadEntry() {
   let saved = history.state?.portfolio
   try {
     const last = JSON.parse(sessionStorage.getItem(lastEntry))
-    if (saved && last?.key === saved.key) {
+    if (saved?.key && last?.key === saved.key) {
       saved = last
       sessionStorage.removeItem(lastEntry)
     }
   } catch { /* Use the history entry when storage is unavailable. */ }
-  return saved?.hash === location.hash && saved.position ? saved : null
+  if (saved?.hash !== location.hash || !Number.isFinite(saved.position?.progress)) return null
+  return saved
 }
 
 export function saveEntry(state, final) {
@@ -23,6 +24,6 @@ export function saveEntry(state, final) {
   try {
     history.replaceState({ ...history.state, portfolio: state }, '')
   } catch (error) {
-    if (error.name !== 'SecurityError' && error.name !== 'QuotaExceededError') throw error
+    if (!['SecurityError', 'QuotaExceededError', 'DataCloneError'].includes(error.name)) throw error
   }
 }

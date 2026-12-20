@@ -40,6 +40,34 @@ try {
   const work = 'nav a[href="#work"]'
   const contact = 'nav a[href="#contact"]'
 
+  // Jump the entire story at once, then reverse as soon as the pulse starts.
+  // Every curve must have intermediate frames in both directions.
+  async function checkFastSketch(browserPage) {
+    await browserPage.evaluate(async () => {
+      const paths = [...document.querySelectorAll('.scene .story-line path')]
+      const pulse = document.querySelector('.architecture .signal')
+      const track = document.querySelector('.track')
+      const span = document.querySelector('#work').offsetTop - document.querySelector('.stage').offsetHeight
+      const frame = () => new Promise(requestAnimationFrame)
+      let camera = 0
+      for (const direction of [1, -1]) {
+        const samples = paths.map(() => new Set())
+        const deadline = performance.now() + 15000
+        scrollTo(0, direction > 0 ? span : 0)
+        do {
+          await frame()
+          if (performance.now() > deadline) throw new Error('Sketch did not reach its destination')
+          const next = -track.getBoundingClientRect().left
+          const change = (next - camera) * direction
+          if (change < -.1 || change > innerWidth * .13) throw new Error('Sketch jumped by ' + change)
+          camera = next
+          paths.forEach((path, i) => samples[i].add(path.getAttribute('d')))
+        } while (direction > 0 ? !pulse.getAttribute('d') : paths[0].getAttribute('d'))
+        if (samples.some(values => values.size < 3)) throw new Error('Skipped a sketch stroke')
+      }
+    })
+  }
+
   // Smoke-test untransformed files, as served by a basic static server.
   const source = 'http://127.0.0.1:9876'
   await page.route(source + '/**', route => {
@@ -79,6 +107,7 @@ try {
     return false
   })
   assert.equal(flashed, false, 'About became brighter while closing')
+  await checkFastSketch(page)
 
   await page.goto(origin + '/#about')
   const storyY = await page.evaluate(() => {
@@ -182,6 +211,129 @@ try {
   await atHome()
   assert.deepEqual(errors, [])
   console.log('Contact, history, responsive layout, mocked delivery and reduced motion passed')
+
+  const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
+  await phone.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort())
+  let releaseImage
+  const slowImage = new Promise(resolve => { releaseImage = resolve })
+  await phone.route('**/open-source*.png', async route => {
+    await slowImage
+    await route.continue()
+  })
+  await phone.goto(origin)
+  const toggle = phone.locator('#menu-toggle')
+  await toggle.tap()
+  await phone.waitForSelector('#main-nav')
+  await phone.keyboard.press('Escape')
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'false')
+  await toggle.tap()
+  await phone.locator('#open-profile').tap()
+  await phone.waitForSelector('#profile[open]')
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'false')
+  await phone.locator('#open-certificate').tap()
+  await phone.waitForSelector('#certificate[open]')
+  assert.equal(await phone.locator('#certificate img').evaluate(img => getComputedStyle(img).opacity), '0')
+  releaseImage()
+  await phone.waitForFunction(() => {
+    const img = document.querySelector('#certificate img')
+    return img.naturalWidth && getComputedStyle(img).opacity === '1'
+  })
+  await phone.touchscreen.tap(20, 120)
+  await phone.waitForSelector('#certificate', { state: 'hidden' })
+  await phone.evaluate(async () => {
+    const dialog = document.querySelector('#certificate')
+    const profile = document.querySelector('#profile')
+    const top = profile.scrollTop
+    const frame = () => new Promise(requestAnimationFrame)
+    for (const delay of [0, 90, 400]) {
+      document.querySelector('#open-certificate').click()
+      const start = performance.now()
+      let opacity = 0
+      while (performance.now() - start < delay) {
+        const style = getComputedStyle(dialog)
+        if (style.transform !== 'none' || Number(style.opacity) < opacity) throw new Error('Certificate jumped on open')
+        opacity = Number(style.opacity)
+        await frame()
+      }
+      opacity = Number(getComputedStyle(dialog).opacity)
+      dialog.querySelector('button').click()
+      while (dialog.open) {
+        const next = Number(getComputedStyle(dialog).opacity)
+        if (next > opacity + .01 || performance.now() - start > 3000) throw new Error('Certificate flashed or stalled on close')
+        opacity = next
+        await frame()
+      }
+      if (!profile.open || profile.scrollTop !== top) throw new Error('About moved behind certificate')
+    }
+  })
+  console.log('Delayed certificate load, backdrop dismissal and interrupted fades passed')
+  await phone.keyboard.press('Escape')
+  await phone.waitForSelector('#profile', { state: 'hidden' })
+  await checkFastSketch(phone)
+  const span = await phone.evaluate(() => document.querySelector('#work').offsetTop - document.querySelector('.stage').offsetHeight)
+  await phone.evaluate(y => scrollTo(0, y - 1100), span)
+  await phone.mouse.wheel(0, 180)
+  await phone.waitForFunction(y => scrollY > y - 960, span)
+  await phone.mouse.wheel(0, -180)
+  await phone.waitForFunction(y => Math.abs(scrollY - (y - 1100)) < 2, span)
+  const session = await phone.context().newCDPSession(phone)
+  async function swipe(delta) {
+    for (let i = 0; i <= 5; i++) {
+      await session.send('Input.dispatchTouchEvent', {
+        type: i ? 'touchMove' : 'touchStart',
+        touchPoints: [{ x: 190, y: 420 + delta * i }]
+      })
+    }
+    await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  }
+  await swipe(-40)
+  await phone.waitForFunction(y => scrollY > y - 1050, span)
+  const beforeReverse = await phone.evaluate(() => scrollY)
+  await swipe(55)
+  await phone.waitForFunction(y => scrollY < y - 50, beforeReverse)
+  await phone.evaluate(async () => {
+    // Finish the reverse fling before starting the separate overscroll check.
+    // Otherwise native momentum can still move the page back after the last jump.
+    let previous = scrollY, stable = 0
+    for (let i = 0; i < 180 && stable < 4; i++) {
+      await new Promise(requestAnimationFrame)
+      stable = scrollY === previous ? stable + 1 : 0
+      previous = scrollY
+    }
+    for (let i = 0; i < 5; i++) {
+      scrollBy(0, innerHeight * 2)
+      await new Promise(requestAnimationFrame)
+    }
+  })
+  await phone.waitForSelector('#work-intro:not([hidden])')
+  await phone.waitForFunction(() => location.hash === '#work' && document.querySelector('#work-intro').hidden)
+  await phone.evaluate(() => scrollBy(0, -400))
+  await phone.waitForFunction(() => location.hash === '#about' && !document.querySelector('.returning'))
+  const connected = await phone.evaluate(async () => {
+    const timeline = document.querySelector('.journey .story-line path')
+    const connector = document.querySelector('.finale .story-line path')
+    const pulse = document.querySelector('.architecture .signal')
+    const full = timeline.getAttribute('d')
+    if (!connector.getAttribute('d') || !full || !pulse.getAttribute('d')) return false
+    scrollTo(0, 0)
+    let partial = false
+    const deadline = performance.now() + 10000
+    while (connector.getAttribute('d')) {
+      if (performance.now() > deadline || timeline.getAttribute('d') !== full) return false
+      const end = timeline.getPointAtLength(timeline.getTotalLength()).matrixTransform(timeline.getScreenCTM())
+      const start = connector.getPointAtLength(0).matrixTransform(connector.getScreenCTM())
+      if (Math.hypot(end.x - start.x, end.y - start.y) > 1) return false
+      if (pulse.getAttribute('d')) {
+        const tip = connector.getPointAtLength(connector.getTotalLength()).matrixTransform(connector.getScreenCTM())
+        const inlet = pulse.getPointAtLength(0).matrixTransform(pulse.getScreenCTM())
+        if (Math.hypot(tip.x - inlet.x, tip.y - inlet.y) > 1) return false
+      } else partial = true
+      await new Promise(requestAnimationFrame)
+    }
+    return partial
+  })
+  assert.ok(connected)
+  console.log('Mobile menu, repeated overscroll and reverse stroke continuity passed')
 } finally {
   await browser?.close()
   server.httpServer.close()

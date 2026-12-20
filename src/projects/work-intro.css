@@ -1,4 +1,7 @@
 body.work-entering { overflow: hidden }
+@media (pointer: coarse) {
+  body:has(#work-intro:not([hidden])) { overflow: hidden }
+}
 
 #work-intro {
   position: fixed;

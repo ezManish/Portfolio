@@ -4,6 +4,10 @@ export function setupSketch() {
   const toggle = document.querySelector('#pencil')
   const [undo, clear, done] = tools.children
   const ctx = canvas.getContext('2d')
+  if (!ctx) {
+    toggle.disabled = true
+    return { close() {}, open() {}, snapshot: () => null }
+  }
   const strokes = []
   let active = null
 
@@ -48,7 +52,11 @@ export function setupSketch() {
   toggle.onclick = () => canvas.hidden ? open() : close()
 
   function open(saved = []) {
-    strokes.push(...saved)
+    if (!Array.isArray(saved)) return
+    for (const points of saved) {
+      if (Array.isArray(points) && points.length && points.every(p =>
+        Number.isFinite(p?.x) && Number.isFinite(p.y) && Number.isFinite(p.size))) strokes.push(points)
+    }
     canvas.hidden = tools.hidden = false
     document.body.classList.add('drawing')
     toggle.setAttribute('aria-pressed', 'true')

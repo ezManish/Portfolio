@@ -114,7 +114,9 @@
   width: min(94vw, 1440px, calc((100dvh - 108px) * 1.414));
   height: auto;
   box-shadow: 0 16px 56px #0004;
+  transition: opacity .24s var(--ease);
 }
+#certificate img.decoding, #certificate[data-closing] img { opacity: 0 }
 #certificate button {
   position: absolute;
   top: 3px;

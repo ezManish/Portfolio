@@ -54,7 +54,7 @@ export function setupContact(form) {
         signal: request.signal
       })
       const result = await response.json()
-      if (!response.ok || !result.success) throw new Error(result?.message || 'Submission failed')
+      if (!response.ok || result?.success !== true) throw new Error(result?.message || 'Submission failed')
       try { sessionStorage.removeItem(draftKey) } catch { /* Storage disabled. */ }
       form.reset()
       status.textContent = 'Your message has been sent.'

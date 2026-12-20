@@ -15,6 +15,7 @@ import { setupDialogs } from './dialogs/dialogs.js'
 
 const $ = selector => document.querySelector(selector)
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+const mobile = matchMedia('(max-width: 700px), (pointer: coarse)')
 const walk = makeCharacter($('#character'), reduced)
 const sketch = setupSketch()
 const track = $('.track')
@@ -24,6 +25,26 @@ const stageEl = track.parentElement
 const story = createStory(track)
 const workIntro = createWorkIntro()
 const header = $('header')
+const menuToggle = $('#menu-toggle')
+const menu = $('#main-nav')
+function closeMenu() {
+  if (menuToggle.getAttribute('aria-expanded') !== 'true') return
+  if (menu.contains(document.activeElement)) menuToggle.focus({ preventScroll: true })
+  menuToggle.setAttribute('aria-expanded', 'false')
+}
+menuToggle.addEventListener('click', () => {
+  if (menuToggle.getAttribute('aria-expanded') === 'true') closeMenu()
+  else menuToggle.setAttribute('aria-expanded', 'true')
+})
+document.addEventListener('click', event => {
+  if (!menuToggle.contains(event.target) && (!menu.contains(event.target) || event.target.closest('a, button'))) closeMenu()
+}, true)
+document.addEventListener('focusin', event => {
+  if (!menu.contains(event.target) && event.target !== menuToggle) closeMenu()
+})
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeMenu()
+})
 const finale = $('.finale')
 const contactEl = $('#contact')
 const workGallery = $('#work .gallery')
@@ -63,7 +84,7 @@ function measure() {
   workScroll.stop()
   width = track.clientWidth
   stageHeight = reduced.matches ? innerHeight : stageEl.offsetHeight
-  const layout = story.measure(width, reduced.matches)
+  const layout = story.measure(width, reduced.matches, mobile.matches)
   travel = layout.travel
   const pace = 1.15 * Math.max(1, .76 * stageHeight / width)
   span = Math.round(travel * pace)
@@ -102,10 +123,17 @@ function render(now) {
   if (resetPose) {
     aim = distance = target
   } else {
-    aim = Math.abs(target - aim) < .1 ? target : target - (target - aim) * Math.exp(-elapsed / 120)
-    distance = Math.abs(aim - distance) < .15 && Math.abs(target - aim) < .1
+    // Native touch scrolling already supplies momentum. Keep just enough
+    // smoothing to blend scroll samples without a long tail on reversal.
+    const lead = mobile.matches ? 32 : 120
+    const follow = mobile.matches ? 68 : 185
+    // Discard a queued fling when the user crosses back over the pen.
+    if ((aim - distance) * (target - distance) <= 0) aim = distance
+    aim = Math.abs(target - aim) < .1 ? target : target - (target - aim) * Math.exp(-elapsed / lead)
+    const next = Math.abs(aim - distance) < .15 && Math.abs(target - aim) < .1
       ? target
-      : aim - (aim - distance) * Math.exp(-elapsed / 185)
+      : aim - (aim - distance) * Math.exp(-elapsed / follow)
+    distance = story.advance(distance, next, elapsed)
   }
   previous = now
   const atFinale = !reduced.matches && scrollY >= finaleTop - 1 && scrollY < workTop
@@ -174,10 +202,6 @@ async function returnHome({ fromScroll = false } = {}) {
   const targetTop = toFinale ? layout.finale : 0
   if (returningHome) return
   const frozen = workIntro.freeze()
-  if (!frozen && scrollY <= span + 2) {
-    window.scrollTo({ top: targetTop, behavior: 'smooth' })
-    return
-  }
   stageEl.classList.add('returning')
   const dist = stageEl.offsetHeight
   if (fromScroll) {
@@ -190,6 +214,8 @@ async function returnHome({ fromScroll = false } = {}) {
   if (frozen && !frozen.covered && move < 12 && scrollY <= span + 2) {
     workIntro.cancel()
     resetStage()
+    workIntroPlayed = false
+    returnToFinale = false
     window.scrollTo({ top: targetTop, behavior: 'smooth' })
     return
   }
@@ -343,7 +369,7 @@ window.addEventListener('keydown', event => {
 })
 
 window.addEventListener('scroll', () => {
-  if (innerWidth !== viewportW || innerHeight !== viewportH) return
+  if (innerWidth !== viewportW || (innerHeight !== viewportH && !toolbarResize())) return
   workScroll.sync()
   // Discard the arrival gesture, including its momentum, before counting new scroll.
   if (!reduced.matches && !returningHome) {
@@ -379,12 +405,19 @@ window.addEventListener('scroll', () => {
       workIntroPlayed = false
       returnToFinale = false
     }
-    if (scrollY >= workTop) {
+    // A single fling can jump over the whole sticky section in one frame.
+    const crossingFinale = lastScroll < workTop && !workIntroPlayed && autoTarget === null
+    if (scrollY >= workTop && !crossingFinale) {
       allowFill = true
       if (scrollY >= contactBoundary() || autoTarget === contactScrollTop) workIntroPlayed = true
     }
     const momentum = now < releaseAt && now - lastHeld < 120
-    if (autoTarget === null && scrollY > lastScroll && scrollY > finaleTop + 1 && scrollY < workTop && (!allowFill || momentum)) {
+    if (mobile.matches && crossingFinale && scrollY > span) {
+      // Let the gesture travel through the entire drawing and button fill.
+      // Only contain overshoot at the end of the sticky stage.
+      window.scrollTo({ top: span, behavior: 'instant' })
+      lastScroll = span
+    } else if (!mobile.matches && crossingFinale && scrollY > lastScroll && scrollY > finaleTop + 1 && (!allowFill || momentum)) {
       lastHeld = now
       window.scrollTo({ top: finaleTop, behavior: 'instant' })
       lastScroll = finaleTop
@@ -400,8 +433,9 @@ window.addEventListener('scroll', () => {
         autoTarget !== contactScrollTop &&
         scrollY > lastScroll &&
         scrollY >= workTrigger &&
-        scrollY < contactBoundary()
+        (crossingFinale || scrollY < contactBoundary())
       ) {
+        if (crossingFinale && scrollY > span) window.scrollTo({ top: span, behavior: 'instant' })
         enterWork(true)
       }
       lastScroll = scrollY
@@ -536,6 +570,7 @@ function place(y, fromFinale) {
 }
 
 function restore() {
+  closeMenu()
   const idAtRestore = ++restoreId
   const state = loadEntry()
   restoring = true
@@ -551,9 +586,11 @@ function restore() {
   if (state) {
     if (state.sketch) sketch.open(state.sketch)
     dialogs.restore(state)
-    for (const [id, top] of state.overlays) {
+    for (const entry of Array.isArray(state.overlays) ? state.overlays : []) {
+      if (!Array.isArray(entry)) continue
+      const [id, top] = entry
       const dialog = document.getElementById(id)
-      if (!(dialog instanceof HTMLDialogElement)) continue
+      if (!(dialog instanceof HTMLDialogElement) || dialog.open) continue
       dialog.dataset.restored = ''
       if (id === 'project-preview') gallery.restorePreview(state)
       else dialog.showModal()
@@ -625,8 +662,23 @@ contactEl.addEventListener('focusin', () => {
 })
 restore()
 let resizeFrame
+// Mobile browser chrome changes the visible height without changing the
+// svh-based story. Preserve its animation state and refresh the dynamic footer.
+function toolbarResize() {
+  return !reduced.matches && innerWidth === viewportW && navigator.maxTouchPoints > 0 &&
+    (returningHome || workIntro.isActive() || (scrollY < workTop && stageEl.offsetHeight === stageHeight))
+}
 window.addEventListener('resize', () => {
   cancelAnimationFrame(resizeFrame)
+  if (innerWidth !== viewportW) closeMenu()
+  if (toolbarResize()) {
+    viewportH = innerHeight
+    resizeFrame = requestAnimationFrame(() => {
+      measureSections()
+      layout = landmarks()
+    })
+    return
+  }
   resizeFrame = requestAnimationFrame(reflow)
 })
 reduced.addEventListener('change', reflow)

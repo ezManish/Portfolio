@@ -4,7 +4,6 @@
   color: var(--paper);
   background: transparent;
 }
-#project-preview::backdrop { background: transparent }
 .preview-backdrop {
   position: fixed;
   inset: 0;
@@ -13,12 +12,13 @@
   pointer-events: none;
 }
 #project-preview[data-closing] { pointer-events: none; touch-action: none }
-#project-preview .close { z-index: 1 }
+#project-preview .close { z-index: 2 }
 .case-study {
   width: min(92vw, 102svh);
   margin: max(52px, 5svh) auto 10svh;
 }
 .case-study figure > img { position: relative; z-index: 1; width: 100%; object-fit: cover }
+.case-study figure > .previous-preview { position: absolute; inset: 0 auto auto 0; pointer-events: none }
 .case-study figcaption { gap: .7em }
 .case-study figcaption > div:last-child { display: flex }
 .case-study .read-project, .screen-picker button {

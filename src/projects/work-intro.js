@@ -71,7 +71,6 @@ export function createWorkIntro() {
   function clearRuntime() {
     clearTimers()
     clearAnimations()
-    clearRevealAnims()
     root.style.removeProperty('transform')
     root.style.removeProperty('opacity')
     document.body.classList.remove('work-entering')
@@ -225,7 +224,7 @@ export function createWorkIntro() {
       const workSection = document.querySelector('#work')
       const workHead = workSection?.querySelector('.work-head')
       const workCards = [...(workSection?.querySelectorAll('.gallery .project') || [])]
-      const visibleCards = workCards.filter(card => (card.getBoundingClientRect?.().top ?? 0) < innerHeight * .9)
+      const visibleCards = workCards.filter(card => card.getBoundingClientRect().top < innerHeight * .9)
       if (workHead) {
         revealAnims.push(workHead.animate([
           { opacity: 0, transform: 'translateY(38px)' },
@@ -251,16 +250,7 @@ export function createWorkIntro() {
       })
       await Promise.all([stageOut.finished, curtainOut.finished])
       if (id !== runId) return
-      clearTimers()
-      clearAnimations()
-      root.style.removeProperty('transform')
-      root.style.removeProperty('opacity')
-      document.body.classList.remove('work-entering')
-      root.classList.remove('leaving')
-      root.hidden = true
-      covered = false
-      leaving = false
-      active = false
+      clearRuntime()
       onDone?.()
     } catch (error) {
       if (error?.name !== 'AbortError') throw error

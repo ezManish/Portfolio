@@ -1,12 +1,16 @@
 import { setupBadges } from './badges.js'
 
-function connectDialog(trigger, dialog, reduced) {
+function connectDialog(trigger, dialog, reduced, { fadeOnly = false } = {}) {
   let animation
+  const hidden = fadeOnly ? { opacity: 0 } : { opacity: 0, transform: 'scale(1.015)' }
+  const visible = fadeOnly ? { opacity: 1 } : { opacity: 1, transform: 'scale(1)' }
+  function reset() {
+    animation?.cancel()
+    animation = null
+    delete dialog.dataset.closing
+  }
   dialog.addEventListener('beforetoggle', event => {
-    if (event.newState === 'closed') {
-      animation?.cancel()
-      animation = null
-    }
+    if (event.newState === 'closed') reset()
   })
   trigger.onclick = event => {
     event.preventDefault()
@@ -14,23 +18,32 @@ function connectDialog(trigger, dialog, reduced) {
     dialog.showModal()
     dialog.scrollTop = 0
     if (reduced.matches) return
-    animation = dialog.animate([
-      { opacity: 0, transform: 'scale(1.015)' },
-      { opacity: 1, transform: 'scale(1)' }
-    ], { duration: 580, easing: 'cubic-bezier(.36,.02,.34,1)', fill: 'both' })
+    animation = dialog.animate([hidden, visible], {
+      duration: fadeOnly ? 300 : 580,
+      easing: fadeOnly ? 'ease-out' : 'cubic-bezier(.36,.02,.34,1)',
+      fill: 'both'
+    })
   }
 
   function close() {
-    if (!dialog.open) return
-    // Playing backwards at time zero seeks to the fully visible end frame.
-    if (!animation || reduced.matches || !animation.currentTime) return dialog.close()
-    if (animation.playbackRate < 0) return
-    const closing = animation
+    if (!dialog.open || dialog.hasAttribute('data-closing')) return
+    if (reduced.matches) return dialog.close()
+    // Capture the displayed frame before replacing an interrupted entrance.
+    // Restored dialogs have no entrance animation, but still need an exit.
+    const style = getComputedStyle(dialog)
+    const opacity = Number(style.opacity)
+    if (!opacity) return dialog.close()
+    const from = fadeOnly ? { opacity } : { opacity, transform: style.transform }
+    dialog.dataset.closing = ''
+    animation?.cancel()
+    const closing = dialog.animate([from, hidden], {
+      duration: (fadeOnly ? 220 : 480) * opacity,
+      easing: 'ease-in-out', fill: 'both'
+    })
+    animation = closing
     closing.onfinish = () => {
       if (animation === closing && dialog.open) dialog.close()
     }
-    closing.playbackRate = -1.2
-    closing.play()
   }
 
   dialog.querySelector('button[type="button"]').onclick = close
@@ -40,9 +53,7 @@ function connectDialog(trigger, dialog, reduced) {
     close()
   }
   dialog.onclose = () => {
-    if (dialog.open) return
-    animation?.cancel()
-    animation = null
+    if (!dialog.open) reset()
   }
   return close
 }
@@ -118,7 +129,16 @@ export function setupDialogs(reduced) {
   if (resumeLink) resumeLink.href = new URL('../../assets/Manish-Kumar-Resume.pdf', import.meta.url).href
   connectDialog(document.querySelector('#open-profile'), profileDialog, reduced)
   const certificate = document.querySelector('#certificate')
-  const closeCertificate = connectDialog(document.querySelector('#open-certificate'), certificate, reduced)
+  const image = certificate.querySelector('img')
+  // Leave the full-resolution image lazy until About is first visited.
+  profileDialog.addEventListener('beforetoggle', () => {
+    image.loading = 'eager'
+    if (!image.decode) return
+    image.classList.add('decoding')
+    const reveal = () => image.classList.remove('decoding')
+    image.decode().then(reveal, reveal)
+  }, { once: true })
+  const closeCertificate = connectDialog(document.querySelector('#open-certificate'), certificate, reduced, { fadeOnly: true })
   certificate.onclick = event => {
     if (event.target === certificate) closeCertificate()
   }
