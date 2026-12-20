@@ -83,7 +83,7 @@ function measureSections(staggerProjects = false) {
 function measure() {
   workScroll.stop()
   width = track.clientWidth
-  stageHeight = reduced.matches ? innerHeight : stageEl.offsetHeight
+  stageHeight = reduced.matches ? innerHeight : track.offsetHeight
   const layout = story.measure(width, reduced.matches, mobile.matches)
   travel = layout.travel
   const pace = 1.15 * Math.max(1, .76 * stageHeight / width)
@@ -113,6 +113,14 @@ function render(now) {
   cancelAnimationFrame(frame)
   frame = 0
   if (returningHome || (workIntro.isActive() && !workIntro.isLeaving())) return
+  // Keep the stage in place even if a frame runs before the fling's scroll event.
+  const pinStory = mobile.matches && !reduced.matches && !workIntroPlayed &&
+    autoTarget !== contactScrollTop && !workIntro.isActive()
+  if (pinStory && scrollY > span && stageEl.classList.contains('pinned')) {
+    window.scrollTo({ top: span, behavior: 'instant' })
+    lastScroll = span
+  }
+  stageEl.classList.toggle('pinned', pinStory && scrollY <= span + 1)
   const target = offset()
   // Two-stage critically smooth follow-through so discrete wheel ticks draw continuously
   // and gently glide a little further after the user pauses scrolling.
@@ -302,6 +310,7 @@ function resetWorkScroll() {
 }
 
 function jumpToWork() {
+  stageEl.classList.remove('pinned')
   resetWorkScroll()
   window.scrollTo({ top: workTop, behavior: 'instant' })
   syncScroll()
@@ -666,7 +675,8 @@ let resizeFrame
 // svh-based story. Preserve its animation state and refresh the dynamic footer.
 function toolbarResize() {
   return !reduced.matches && innerWidth === viewportW && navigator.maxTouchPoints > 0 &&
-    (returningHome || workIntro.isActive() || (scrollY < workTop && stageEl.offsetHeight === stageHeight))
+    (returningHome || workIntro.isActive() || ((scrollY < workTop || stageEl.classList.contains('pinned')) &&
+      track.offsetHeight === stageHeight))
 }
 window.addEventListener('resize', () => {
   cancelAnimationFrame(resizeFrame)

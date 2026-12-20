@@ -302,6 +302,12 @@ try {
     }
     for (let i = 0; i < 5; i++) {
       scrollBy(0, innerHeight * 2)
+      // Check before the scroll event can correct native overshoot.
+      const stage = document.querySelector('.stage')
+      const bottom = document.elementFromPoint(innerWidth / 2, innerHeight - 2)
+      if (!stage.contains(bottom) || stage.getBoundingClientRect().top !== 0) {
+        throw new Error('Work showed through the mobile sketch during a fling')
+      }
       await new Promise(requestAnimationFrame)
     }
   })
